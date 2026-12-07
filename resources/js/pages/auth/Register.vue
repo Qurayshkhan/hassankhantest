@@ -25,7 +25,7 @@ defineOptions({
 <template>
     <Head title="Register" />
 
-    <Form
+    <!-- <Form
         v-bind="store.form()"
         :reset-on-success="['password', 'password_confirmation']"
         v-slot="{ errors, processing }"
@@ -110,5 +110,5 @@ defineOptions({
                 >Log in</TextLink
             >
         </div>
-    </Form>
+    </Form> -->
 </template>
