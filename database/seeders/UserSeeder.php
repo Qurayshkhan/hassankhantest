@@ -14,6 +14,6 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        User::firstOrCreate(['name' => 'John Doe', 'email' => 'admin@gmail.com', 'password' => Hash::make('password'), 'email_verified_at' => now()]);
+        User::firstOrCreate(['name' => 'Tahir Amin', 'email' => 'tahiraminenterprises@gmail.com', 'password' => Hash::make('rehman034847'), 'email_verified_at' => now()]);
     }
 }
