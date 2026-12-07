@@ -37,13 +37,14 @@ class QuotationController extends Controller
 
     public function store(Request $request)
     {
+        // dd($request->all());
         $validatedData = $request->validate([
             'company_id' => 'required|exists:companies,id',
             'date' => 'required',
             'validity' => 'required|numeric|min:1',
             'items' => 'required|array|min:1',
             'items.*.pr' => 'nullable|string|max:255',
-            'items.*.description' => 'required|string|max:255',
+            'items.*.description' => 'required|string|max:50000',
             'items.*.unit' => 'nullable|string|max:50',
             'items.*.quantity' => 'required|numeric|min:0.01',
             'items.*.rate_per_unit' => 'required|numeric|min:0.01',
@@ -92,7 +93,7 @@ class QuotationController extends Controller
             'items' => 'required|array|min:1',
             'items.*.id' => 'nullable|integer|exists:quotation_items,id',
             'items.*.pr' => 'nullable|string|max:255',
-            'items.*.description' => 'required|string|max:255',
+            'items.*.description' => 'required|string|max:50000',
             'items.*.unit' => 'nullable|string|max:50',
             'items.*.quantity' => 'required|numeric|min:0.01',
             'items.*.rate_per_unit' => 'required|numeric|min:0.01',

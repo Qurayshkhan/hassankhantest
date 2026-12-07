@@ -1,4 +1,5 @@
 <script setup>
+import ItemDescriptionEditor from '@/components/ItemDescriptionEditor.vue';
 import { computed, ref } from 'vue';
 import { Form, Head } from '@inertiajs/vue3';
 import {
@@ -187,8 +188,7 @@ function formatDisplayDate(val) {
                             class="grid gap-4 rounded-lg border p-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,2.2fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1.1fr)_auto]">
                             <div class="flex flex-col gap-1.5">
                                 <Label :for="`item-description-${item.id}`">Description</Label>
-                                <Input :id="`item-description-${item.id}`" v-model="item.description"
-                                    :name="`items[${index}][description]`" placeholder="Enter item description" />
+                                <ItemDescriptionEditor :id="`item-description-${item.id ?? item.key}`" v-model="item.description" :name="`items[${index}][description]`" />
                                 <InputError class="mt-1" :message="errors[`items.${index}.description`]" />
                             </div>
 
@@ -261,7 +261,7 @@ function formatDisplayDate(val) {
                                 class="flex flex-wrap items-center justify-between gap-2 border-b border-dashed pb-2 last:border-b-0 last:pb-0">
                                 <div class="text-muted-foreground">
                                     <span class="font-medium text-foreground">
-                                        {{ item.description || `Item #${index + 1}` }}
+                                        {{ item.description.replace(/<[^>]*>/g, ' ').trim() || `Item #${index + 1}` }}
                                     </span>
                                     <span class="ml-2">
                                         ({{ parseFloat(item.quantity) || 0 }} {{ item.unit }} × {{

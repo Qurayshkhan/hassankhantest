@@ -62,7 +62,7 @@
                     @foreach ($deliveryChallan->items as $index => $item)
                         <tr>
                             <td style="border: 1px solid #000; padding: 8px;">{{ $index + 1 }}</td>
-                            <td style="border: 1px solid #000; padding: 8px;">{{ $item->description ?? '' }}
+                            <td style="border: 1px solid #000; padding: 8px;">{!! $item->description ?? '' !!}
                             </td>
                             <td style="border: 1px solid #000; padding: 8px;">{{ $item->unit ?? '' }}</td>
                             <td style="border: 1px solid #000; padding: 8px;">{{ $item->quantity ?? '' }}

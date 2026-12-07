@@ -1,4 +1,5 @@
 <script setup>
+import ItemDescriptionEditor from '@/components/ItemDescriptionEditor.vue';
 import { computed, ref } from 'vue';
 import { Form, Head, Link } from '@inertiajs/vue3';
 import {
@@ -213,8 +214,7 @@ defineOptions({
 
                             <div class="flex flex-col gap-1.5">
                                 <Label :for="`item-description-${item.key}`">Description</Label>
-                                <Input :id="`item-description-${item.key}`" v-model="item.description"
-                                    :name="`items[${index}][description]`" placeholder="Enter item description" />
+                                <ItemDescriptionEditor :id="`item-description-${item.id ?? item.key}`" v-model="item.description" :name="`items[${index}][description]`" />
                                 <InputError class="mt-1" :message="errors[`items.${index}.description`]" />
                             </div>
 

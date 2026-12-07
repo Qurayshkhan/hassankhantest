@@ -45,7 +45,7 @@ class DeliveryChallanController extends Controller
             'signature_text' => 'nullable|string|max:255',
             'signature_file' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
             'items' => 'nullable|array|min:1',
-            'items.*.description' => 'required|string|max:255',
+            'items.*.description' => 'required|string|max:50000',
             'items.*.unit' => 'nullable|string|max:50',
             'items.*.quantity' => 'required|numeric|min:0.01',
         ]);
@@ -133,7 +133,7 @@ class DeliveryChallanController extends Controller
             'signature_text' => 'nullable|string|max:255',
             'items' => 'nullable|array|min:1',
             'items.*.id' => 'nullable|integer|exists:delivery_challan_items,id',
-            'items.*.description' => 'required|string|max:255',
+            'items.*.description' => 'required|string|max:50000',
             'items.*.unit' => 'nullable|string|max:50',
             'items.*.quantity' => 'required|numeric|min:0.01',
         ]);

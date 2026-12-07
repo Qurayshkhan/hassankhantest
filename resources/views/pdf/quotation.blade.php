@@ -112,7 +112,7 @@
                         {{ $hasPr ? ($item->pr ?: '-') : $loop->iteration }}
                     </td>
                     <td style="border: 1px solid #000; padding: 8px;">
-                        {{ $item->description }}
+                        {!!  $item->description !!}
                     </td>
                     <td style="border: 1px solid #000; padding: 8px;">
                         {{ $item->unit ?? 'Each' }}

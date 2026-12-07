@@ -24,7 +24,7 @@ import {
 } from '@/components/ui/select';
 import { VueDatePicker } from '@vuepic/vue-datepicker';
 import { formatDisplayDate } from '@/lib/utils';
-
+import ItemDescriptionEditor from '@/components/ItemDescriptionEditor.vue';
 const props = defineProps({
     companies: {
         type: [Array, Object],
@@ -34,7 +34,6 @@ const props = defineProps({
 
 const items = ref([createItem()]);
 const date = ref('');
-
 function createItem() {
     return {
         id: `${Date.now()}-${Math.random()}`,
@@ -178,8 +177,8 @@ defineOptions({
 
                             <div class="flex flex-col gap-1.5">
                                 <Label :for="`item-description-${item.id}`">Description</Label>
-                                <Input :id="`item-description-${item.id}`" v-model="item.description"
-                                    :name="`items[${index}][description]`" placeholder="Enter item description" />
+                                <ItemDescriptionEditor :id="`item-description-${item.id}`"
+                                    v-model="item.description" :name="`items[${index}][description]`" />
                                 <InputError class="mt-1" :message="errors[`items.${index}.description`]" />
                             </div>
 
@@ -254,3 +253,4 @@ defineOptions({
         </Card>
     </div>
 </template>
+
