@@ -19,22 +19,29 @@ trait Utility
 
     public function generateChallanNumber(): string
     {
-        return DB::transaction(function () {
+        $prefix = Carbon::now()->format('dmY');
 
-            $latestChallan = DeliveryChallan::whereRaw(
-                'challan_number REGEXP "^[0-9]+$"'
-            )
-                ->whereRaw('CAST(challan_number AS UNSIGNED) >= 1001')
-                ->whereRaw('CAST(challan_number AS UNSIGNED) < 100000000')
-                ->orderByRaw('CAST(challan_number AS UNSIGNED) DESC')
+        return DB::transaction(function () use ($prefix) {
+            // Find the latest challan created today with this date prefix
+            $latestChallan = DeliveryChallan::where('id', 'like', $prefix . '%')
+                ->orderByRaw('CAST(SUBSTRING(id, ?) AS UNSIGNED) DESC', [strlen($prefix) + 1])
                 ->lockForUpdate()
                 ->first();
 
-            $nextSequence = $latestChallan
-                ? ((int) $latestChallan->challan_number + 1)
-                : 1001;
+            $nextSequence = 1;
 
-            return (string) $nextSequence;
+            if ($latestChallan) {
+                $currentSequence = (int) substr($latestChallan->id, strlen($prefix));
+                $nextSequence = $currentSequence + 1;
+            }
+
+            do {
+                // Minimum width of 3 (001, 002, ..., 999), grows naturally to 1000, 1001, 100001+
+                $challanNumber = $prefix . str_pad((string) $nextSequence, 3, '0', STR_PAD_LEFT);
+                $nextSequence++;
+            } while ($this->getChallanByChallanNumber($challanNumber) !== null);
+
+            return $challanNumber;
         });
     }
     public function getQuotationByNumber($number)
@@ -42,25 +49,30 @@ trait Utility
         return Quotation::where('quotation_number', $number)->first();
     }
 
-
     public function generateQuotationNumber(): string
     {
-        return DB::transaction(function () {
+        $prefix = Carbon::now()->format('dmY');
 
-            $latestQuotation = Quotation::whereRaw(
-                'quotation_number REGEXP "^[0-9]+$"'
-            )
-                ->whereRaw('CAST(quotation_number AS UNSIGNED) >= 1001')
-                ->whereRaw('CAST(quotation_number AS UNSIGNED) < 100000000')
-                ->orderByRaw('CAST(quotation_number AS UNSIGNED) DESC')
+        return DB::transaction(function () use ($prefix) {
+
+            $latestQoutation = Quotation::where('id', 'like', $prefix . '%')
+                ->orderByRaw('CAST(SUBSTRING(id, ?) AS UNSIGNED) DESC', [strlen($prefix) + 1])
                 ->lockForUpdate()
                 ->first();
 
-            $nextSequence = $latestQuotation
-                ? ((int) $latestQuotation->quotation_number + 1)
-                : 1001;
+            $nextSequence = 1;
 
-            return (string) $nextSequence;
+            if ($latestQoutation) {
+                $currentSequence = (int) substr($latestQoutation->id, strlen($prefix));
+                $nextSequence = $currentSequence + 1;
+            }
+
+            do {
+                $challanNumber = $prefix . str_pad((string) $nextSequence, 3, '0', STR_PAD_LEFT);
+                $nextSequence++;
+            } while ($this->getQuotationByNumber($challanNumber) !== null);
+
+            return $challanNumber;
         });
     }
 
@@ -69,24 +81,30 @@ trait Utility
         return Company::all();
     }
 
-    public function generateDocumentNumber(): string
+    public function generateDocumentNumber()
     {
-        return DB::transaction(function () {
+        $prefix = Carbon::now()->format('dmY');
 
-            $latestSes = Ses::whereRaw(
-                'id REGEXP "^[0-9]+$"'
-            )
-                ->whereRaw('CAST(id AS UNSIGNED) >= 1001')
-                ->whereRaw('CAST(id AS UNSIGNED) < 100000000')
-                ->orderByRaw('CAST(id AS UNSIGNED) DESC')
+        return DB::transaction(function () use ($prefix) {
+
+            $latestSes = Ses::where('id', 'like', $prefix . '%')
+                ->orderByRaw('CAST(SUBSTRING(id, ?) AS UNSIGNED) DESC', [strlen($prefix) + 1])
                 ->lockForUpdate()
                 ->first();
 
-            $nextSequence = $latestSes
-                ? ((int) $latestSes->id + 1)
-                : 1001;
+            $nextSequence = 1;
 
-            return (string) $nextSequence;
+            if ($latestSes) {
+                $currentSequence = (int) substr($latestSes->id, strlen($prefix));
+                $nextSequence = $currentSequence + 1;
+            }
+
+            do {
+                $challanNumber = $prefix . str_pad((string) $nextSequence, 3, '0', STR_PAD_LEFT);
+                $nextSequence++;
+            } while ($this->getSesDocumentByNumber($challanNumber) !== null);
+
+            return $challanNumber;
         });
     }
 
@@ -102,22 +120,27 @@ trait Utility
 
     public function generateInvoiceNumber(): string
     {
-        return DB::transaction(function () {
+        $prefix = Carbon::now()->format('dmY');
 
-            $latestInvoice = Invoice::whereRaw(
-                'invoice_number REGEXP "^[0-9]+$"'
-            )
-                ->whereRaw('CAST(invoice_number AS UNSIGNED) >= 1001')
-                ->whereRaw('CAST(invoice_number AS UNSIGNED) < 100000000')
-                ->orderByRaw('CAST(invoice_number AS UNSIGNED) DESC')
+        return DB::transaction(function () use ($prefix) {
+            $latestInvoice = Invoice::where('id', 'like', $prefix . '%')
+                ->orderByRaw('CAST(SUBSTRING(id, ?) AS UNSIGNED) DESC', [strlen($prefix) + 1])
                 ->lockForUpdate()
                 ->first();
 
-            $nextSequence = $latestInvoice
-                ? ((int) $latestInvoice->invoice_number + 1)
-                : 1001;
+            $nextSequence = 1;
 
-            return (string) $nextSequence;
+            if ($latestInvoice) {
+                $currentSequence = (int) substr($latestInvoice->id, strlen($prefix));
+                $nextSequence = $currentSequence + 1;
+            }
+
+            do {
+                $invoiceNumber = $prefix . str_pad((string) $nextSequence, 3, '0', STR_PAD_LEFT);
+                $nextSequence++;
+            } while ($this->getInvoiceByNumber($invoiceNumber) !== null);
+
+            return $invoiceNumber;
         });
     }
 }
