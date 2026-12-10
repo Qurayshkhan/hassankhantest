@@ -14,66 +14,29 @@ trait Utility
 {
     public function getChallanByChallanNumber($number)
     {
-        return DeliveryChallan::where('challan_number', $number)->first();
+        return DeliveryChallan::withTrashed()->where('challan_number', $number)->first();
     }
 
     public function generateChallanNumber(): string
     {
-        $prefix = Carbon::now()->format('dmY');
-
-        return DB::transaction(function () use ($prefix) {
-            // Find the latest challan created today with this date prefix
-            $latestChallan = DeliveryChallan::where('id', 'like', $prefix . '%')
-                ->orderByRaw('CAST(SUBSTRING(id, ?) AS UNSIGNED) DESC', [strlen($prefix) + 1])
-                ->lockForUpdate()
-                ->first();
-
-            $nextSequence = 1;
-
-            if ($latestChallan) {
-                $currentSequence = (int) substr($latestChallan->id, strlen($prefix));
-                $nextSequence = $currentSequence + 1;
-            }
-
-            do {
-                // Minimum width of 3 (001, 002, ..., 999), grows naturally to 1000, 1001, 100001+
-                $challanNumber = $prefix . str_pad((string) $nextSequence, 3, '0', STR_PAD_LEFT);
-                $nextSequence++;
-            } while ($this->getChallanByChallanNumber($challanNumber) !== null);
-
-            return $challanNumber;
-        });
+        $number = 3077;
+        do {
+            $number++;
+        } while ($this->getChallanByChallanNumber($number) !== null);
+        return $number;
     }
     public function getQuotationByNumber($number)
     {
-        return Quotation::where('quotation_number', $number)->first();
+        return Quotation::withTrashed()->where('quotation_number', $number)->first();
     }
 
     public function generateQuotationNumber(): string
     {
-        $prefix = Carbon::now()->format('dmY');
-
-        return DB::transaction(function () use ($prefix) {
-
-            $latestQoutation = Quotation::where('id', 'like', $prefix . '%')
-                ->orderByRaw('CAST(SUBSTRING(id, ?) AS UNSIGNED) DESC', [strlen($prefix) + 1])
-                ->lockForUpdate()
-                ->first();
-
-            $nextSequence = 1;
-
-            if ($latestQoutation) {
-                $currentSequence = (int) substr($latestQoutation->id, strlen($prefix));
-                $nextSequence = $currentSequence + 1;
-            }
-
-            do {
-                $challanNumber = $prefix . str_pad((string) $nextSequence, 3, '0', STR_PAD_LEFT);
-                $nextSequence++;
-            } while ($this->getQuotationByNumber($challanNumber) !== null);
-
-            return $challanNumber;
-        });
+        $number = 3338;
+        do {
+            $number++;
+        } while ($this->getQuotationByNumber($number) !== null);
+        return $number;
     }
 
     public function getCompanies()
@@ -83,64 +46,36 @@ trait Utility
 
     public function generateDocumentNumber()
     {
-        $prefix = Carbon::now()->format('dmY');
+        $number = 117;
 
-        return DB::transaction(function () use ($prefix) {
+        do {
 
-            $latestSes = Ses::where('id', 'like', $prefix . '%')
-                ->orderByRaw('CAST(SUBSTRING(id, ?) AS UNSIGNED) DESC', [strlen($prefix) + 1])
-                ->lockForUpdate()
-                ->first();
+            $number++;
 
-            $nextSequence = 1;
+        } while ($this->getSesDocumentByNumber($number) !== null);
 
-            if ($latestSes) {
-                $currentSequence = (int) substr($latestSes->id, strlen($prefix));
-                $nextSequence = $currentSequence + 1;
-            }
-
-            do {
-                $challanNumber = $prefix . str_pad((string) $nextSequence, 3, '0', STR_PAD_LEFT);
-                $nextSequence++;
-            } while ($this->getSesDocumentByNumber($challanNumber) !== null);
-
-            return $challanNumber;
-        });
+        return $number;
     }
 
     public function getSesDocumentByNumber($number)
     {
-        return Ses::where('document_number', $number)->first();
+        return Ses::withTrashed()->where('document_number', $number)->first();
     }
 
     public function getInvoiceByNumber($number)
     {
-        return Invoice::where('invoice_number', $number)->first();
+        return Invoice::withTrashed()->where('invoice_number', $number)->first();
     }
 
-    public function generateInvoiceNumber(): string
+    public function generateInvoiceNumber()
     {
-        $prefix = Carbon::now()->format('dmY');
+        $number = 2325;
+        do {
 
-        return DB::transaction(function () use ($prefix) {
-            $latestInvoice = Invoice::where('id', 'like', $prefix . '%')
-                ->orderByRaw('CAST(SUBSTRING(id, ?) AS UNSIGNED) DESC', [strlen($prefix) + 1])
-                ->lockForUpdate()
-                ->first();
+            $number++;
 
-            $nextSequence = 1;
+        } while ($this->getInvoiceByNumber($number) !== null);
 
-            if ($latestInvoice) {
-                $currentSequence = (int) substr($latestInvoice->id, strlen($prefix));
-                $nextSequence = $currentSequence + 1;
-            }
-
-            do {
-                $invoiceNumber = $prefix . str_pad((string) $nextSequence, 3, '0', STR_PAD_LEFT);
-                $nextSequence++;
-            } while ($this->getInvoiceByNumber($invoiceNumber) !== null);
-
-            return $invoiceNumber;
-        });
+        return $number;
     }
 }
