@@ -30,7 +30,7 @@ class QuotationItemImport implements ToModel, WithHeadingRow
             'quotation_id' => $this->quotationId,
             'pr' => $row['pr'] ?? null,
             'description' => $description,
-            'unit' => 'each',
+            'unit' => 'Each',
             'quantity' => $quantity,
             'rate_per_unit' => $rate,
             'line_total' => $quantity * $rate,
