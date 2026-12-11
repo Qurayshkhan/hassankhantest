@@ -1,1 +1,0 @@
-import{Gt as e,Y as t,ar as n,ot as r,r as i}from"./dist-xSydNv1B.js";var a=r({layout:{title:`Create an account`,description:`Enter your details below to create your account`},__name:`Register`,props:{passwordRules:{}},setup(r){return(r,a)=>(e(),t(n(i),{title:`Register`}))}});export{a as default};
