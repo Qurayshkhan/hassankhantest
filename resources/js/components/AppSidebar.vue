@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { BookOpen, Building, FolderGit2, LayoutGrid, PackageQuestionMark, Percent, ScrollText, WrenchOff } from '@lucide/vue';
+import { BookOpen, Building, FolderGit2, LayoutGrid, PackageQuestionMark, Percent, ScrollText, Upload, WrenchOff } from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
 import NavFooter from '@/components/NavFooter.vue';
 import NavMain from '@/components/NavMain.vue';
@@ -47,6 +47,11 @@ const mainNavItems: NavItem[] = [
         title: 'Ses Documents',
         href: ses(),
         icon: WrenchOff,
+    },
+    {
+        title: 'Imports',
+        href: '/imports',
+        icon: Upload,
     },
 ];
 

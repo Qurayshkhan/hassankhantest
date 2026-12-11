@@ -3,14 +3,19 @@
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\DeliveryChallanController;
 use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\ImportController;
 use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\SesController;
 use Illuminate\Support\Facades\Route;
+
 
 Route::inertia('/', 'Welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');
+
+    Route::get('/imports', [ImportController::class, 'create'])->name('imports.create');
+    Route::post('/imports', [ImportController::class, 'store'])->name('imports.store');
 
     // Delivery challan Routes
     Route::group(['prefix' => 'delivery-challans'], function () {
@@ -77,6 +82,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
 });
+
 
 Route::get('pdf', function () {
     return view('pdf.ses');
