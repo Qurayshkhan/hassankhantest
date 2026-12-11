@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Auth;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\QuotationItemImport;
 use Carbon\Carbon;
+use App\Imports\DeliveryChallanItemImport;
+use App\Imports\InvoiceItemImport;
 
 class ImportService
 {
@@ -31,11 +33,9 @@ class ImportService
             case 'quotations':
                 return $this->bulkCreateQuotation($file, $date);
             case 'delivery-challans':
-                // Handle delivery challans import
-                break;
+                // return $this->bulkCreateDeliveryChallan($file, $date);
             case 'invoices':
-                // Handle invoices import
-                break;
+                // return $this->bulkCreateInvoice($file, $date);
             case 'ses':
                 // Handle ses import
                 break;
@@ -48,7 +48,7 @@ class ImportService
     public function bulkCreateQuotation($file, $date)
     {
 
-        $quotation = $this->quotationRepository->create(['date' => Carbon::createFromDate($date)->format('Y-m-d') , 'user_id' => Auth::id(), 'company_id' => 1, 'quotation_number' => $this->generateQuotationNumber(), 'validity' => 7]);
+        $quotation = $this->quotationRepository->create(['date' => Carbon::createFromFormat('d/m/Y', $date)->format('Y-m-d') , 'user_id' => Auth::id(), 'company_id' => 1, 'quotation_number' => $this->generateQuotationNumber(), 'validity' => 7]);
 
         Excel::import(
             new QuotationItemImport($quotation->id),
@@ -57,6 +57,34 @@ class ImportService
 
         return $quotation;
 
+    }
+
+    public function bulkCreateDeliveryChallan($file, $date)
+    {
+        $deliveryChallan = $this->deliveryChallanRepository->create([
+            'user_id' => Auth::id(),
+            'company_id' => 1,
+            'challan_number' => $this->generateChallanNumber(),
+            'delivery_date' => Carbon::parse($date)->format('Y-m-d'),
+        ]);
+
+        Excel::import(new DeliveryChallanItemImport($deliveryChallan->id), $file);
+
+        return $deliveryChallan;
+    }
+
+    public function bulkCreateInvoice($file, $date)
+    {
+        $invoice = $this->invoiceRepository->create([
+            'user_id' => Auth::id(),
+            'company_id' => 1,
+            'invoice_number' => $this->generateInvoiceNumber(),
+            'date' => Carbon::parse($date)->format('Y-m-d'),
+        ]);
+
+        Excel::import(new InvoiceItemImport($invoice->id), $file);
+
+        return $invoice;
     }
 
 }
