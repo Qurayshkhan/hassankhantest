@@ -17,7 +17,7 @@ const name = usePage().props.name;
         }}</span>
     </div> -->
     <div class="flex w-full items-center justify-center py-1">
-        <img src="/assets/images/logo/logo.png" :alt="name"
+        <img src="/assets/images/logo/logo.svg" :alt="name"
             class="h-50 w-auto max-w-full object-contain transition-all group-data-[collapsible=icon]:h-8" />
     </div>
 </template>
