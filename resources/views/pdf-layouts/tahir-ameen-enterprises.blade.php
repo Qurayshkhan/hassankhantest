@@ -35,7 +35,7 @@
         .challan-title td {
             font-size: 16px;
             font-weight: bold;
-            background-color: #002364;
+            background-color: #A7721C;
             color: #fff;
             padding: 8px;
         }
@@ -72,8 +72,9 @@
 
         .pickup-line {
             font-size: 14px;
-            color: #548dd4;
+            color: #A7721C;
             margin-top: 6px;
+            font-style: italic;
         }
 
 
@@ -153,9 +154,12 @@
                         <img src="{{ public_path('assets/images/logo/logo.png') }}" alt="logo"
                             style="width: 100%; height: auto; display: block;">
                     </div>
-                    <p class="pickup-line">We deal in all types of General items like Safety equipments, Electronics,
-                        Machinary tools, Rubber and Plastic goods, Bearings, Cleaning equipments, Office stationary and
-                        all types of Steel items etc.</p>
+                    <p class="pickup-line"><strong>We deal in all types of General items like Safety equipments,
+                            Electronics,
+                            Machinary tools, Rubber and Plastic goods, Bearings, Cleaning equipments, Office stationary
+                            and
+                            all types of Steel items etc.
+                        </strong> </p>
                 </td>
 
                 <td style="width: 55%;">
@@ -168,7 +172,7 @@
                         <tr>
                             <td class="info-label">NTN</td>
                             <td class="info-colon">:</td>
-                            <td class="info-value"><strong>#AO64181</strong></td>
+                            <td class="info-value"><strong>#A064181</strong></td>
                         </tr>
                         <tr>
                             <td class="info-label">Address</td>

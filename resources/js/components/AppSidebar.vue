@@ -74,7 +74,8 @@ const footerNavItems: NavItem[] = [
         <SidebarHeader>
             <SidebarMenu>
                 <SidebarMenuItem>
-                    <SidebarMenuButton size="lg" as-child>
+                    <SidebarMenuButton size="lg" as-child
+                        class="h-auto min-h-14 py-1 group-data-[collapsible=icon]:!size-8 group-data-[collapsible=icon]:!p-0">
                         <Link :href="dashboard()">
                             <AppLogo />
                         </Link>
@@ -88,7 +89,7 @@ const footerNavItems: NavItem[] = [
         </SidebarContent>
 
         <SidebarFooter>
-            <NavFooter :items="footerNavItems" />
+            <!-- <NavFooter :items="footerNavItems" /> -->
             <NavUser />
         </SidebarFooter>
     </Sidebar>

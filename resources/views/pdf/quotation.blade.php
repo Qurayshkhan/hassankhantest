@@ -137,13 +137,13 @@
 
             <tr>
                 <td colspan="2" class="text-left"
-                    style="border: 1px solid #000; padding: 8px; background: #c6d9f0; font-weight: 700;">
+                    style="border: 1px solid #000; padding: 8px; background: #d19843; font-weight: 700; color: #F5F1E8 !important;">
                     These rates are Freight and Sales Tax exclusive
                 </td>
-                <td colspan="3" style="border: 1px solid #000; padding: 8px; background: #c6d9f0; font-weight: 700;">
+                <td colspan="3" style="border: 1px solid #000; padding: 8px; background: #d19843; font-weight: 700; color: #F5F1E8 !important;">
                     Total Amount PKR
                 </td>
-                <td style="border: 1px solid #000; padding: 8px; background: #c6d9f0; font-weight: 700;">
+                <td style="border: 1px solid #000; padding: 8px; background: #d19843; font-weight: 700; color: #F5F1E8 !important;">
                     {{ number_format($grandTotal, 2) }}
                 </td>
             </tr>

@@ -6,7 +6,7 @@ const name = usePage().props.name;
 </script>
 
 <template>
-    <div
+    <!-- <div
         class="flex aspect-square size-8 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground"
     >
         <AppLogoIcon class="size-5 fill-current text-white dark:text-black" />
@@ -15,5 +15,9 @@ const name = usePage().props.name;
         <span class="mb-0.5 truncate leading-tight font-semibold">{{
             name
         }}</span>
+    </div> -->
+    <div class="flex w-full items-center justify-center py-1">
+        <img src="/assets/images/logo/logo.png" :alt="name"
+            class="h-50 w-auto max-w-full object-contain transition-all group-data-[collapsible=icon]:h-8" />
     </div>
 </template>
