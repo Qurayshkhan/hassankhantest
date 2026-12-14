@@ -21,11 +21,15 @@ defineProps<{
                         class="flex flex-col items-center gap-2 font-medium"
                     >
                         <div
-                            class="mb-1 flex h-9 w-9 items-center justify-center rounded-md"
+                            class="mb-1 flex w-full items-center justify-center rounded-md"
                         >
-                            <AppLogoIcon
+                            <!-- <AppLogoIcon
                                 class="size-9 fill-current text-[var(--foreground)] dark:text-white"
-                            />
+                            /> -->
+                            <img
+                                src="/assets/images/logo/logo.svg"
+                                alt="Tahir Amin Enterprises"
+                                class="w-full object-contain p-2" loading="lazy"/>
                         </div>
                         <span class="sr-only">{{ title }}</span>
                     </Link>

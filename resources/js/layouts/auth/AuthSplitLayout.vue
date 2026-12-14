@@ -19,13 +19,18 @@ defineProps<{
         <div
             class="relative hidden h-full flex-col bg-muted p-10 text-white lg:flex dark:border-r"
         >
-            <div class="absolute inset-0 bg-zinc-900" />
+            <div class="absolute inset-0 " />
             <Link
                 :href="home()"
                 class="relative z-20 flex items-center text-lg font-medium"
             >
-                <AppLogoIcon class="mr-2 size-8 fill-current text-white" />
-                {{ name }}
+
+                <!-- <AppLogoIcon class="mr-2 size-8 fill-current text-white" />
+                {{ name }} -->
+                 <img
+                    src="/assets/images/logo/logo.svg"
+                    alt="Tahir Amin Enterprises"
+                    class="w-full object-contain p-2" loading="lazy"/>
             </Link>
         </div>
         <div class="lg:p-8">
