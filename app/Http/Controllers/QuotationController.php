@@ -44,11 +44,11 @@ class QuotationController extends Controller
             'validity' => 'required|numeric|min:1',
             'items' => 'required|array|min:1',
             'items.*.pr' => 'nullable|string|max:255',
-            'items.*.description' => 'required|string|max:50000',
+            'items.*.description' => 'required|string',
             'items.*.unit' => 'nullable|string|max:50',
-            'items.*.quantity' => 'required|numeric|min:0.01',
-            'items.*.rate_per_unit' => 'required|numeric|min:0.01',
-            'items.*.line_total' => 'nullable|numeric|min:0',
+            'items.*.quantity' => 'required|numeric',
+            'items.*.rate_per_unit' => 'required|numeric',
+            'items.*.line_total' => 'nullable|numeric',
         ]);
 
         try {

@@ -45,9 +45,9 @@ class DeliveryChallanController extends Controller
             'signature_text' => 'nullable|string|max:255',
             'signature_file' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
             'items' => 'nullable|array|min:1',
-            'items.*.description' => 'required|string|max:50000',
-            'items.*.unit' => 'nullable|string|max:50',
-            'items.*.quantity' => 'required|numeric|min:0.01',
+            'items.*.description' => 'required|string',
+            'items.*.unit' => 'nullable|string',
+            'items.*.quantity' => 'required|numeric',
         ]);
         try {
 
