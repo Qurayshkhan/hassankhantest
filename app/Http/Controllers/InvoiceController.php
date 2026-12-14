@@ -115,11 +115,11 @@ class InvoiceController extends Controller
             'items.*.id' => 'nullable|integer',
             'items.*.description' => 'required|string',
             'items.*.unit' => 'nullable|string|max:50',
-            'items.*.quantity' => 'required|numeric|min:0.01',
-            'items.*.price_per_unit' => 'required|numeric|min:0',
-            'items.*.amount_excluding_sale_tax' => 'nullable|numeric|min:0',
-            'items.*.plus_gs_t18' => 'nullable|numeric|min:0',
-            'items.*.line_total' => 'nullable|numeric|min:0',
+            'items.*.quantity' => 'required',
+            'items.*.price_per_unit' => 'required',
+            'items.*.amount_excluding_sale_tax' => 'nullable',
+            'items.*.plus_gs_t18' => 'nullable',
+            'items.*.line_total' => 'nullable',
         ]);
 
         try {

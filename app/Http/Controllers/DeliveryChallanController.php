@@ -133,9 +133,9 @@ class DeliveryChallanController extends Controller
             'signature_text' => 'nullable|string|max:255',
             'items' => 'nullable|array|min:1',
             'items.*.id' => 'nullable|integer|exists:delivery_challan_items,id',
-            'items.*.description' => 'required|string|max:50000',
+            'items.*.description' => 'required|string',
             'items.*.unit' => 'nullable|string|max:50',
-            'items.*.quantity' => 'required|numeric|min:0.01',
+            'items.*.quantity' => 'required|numeric',
         ]);
 
         try {

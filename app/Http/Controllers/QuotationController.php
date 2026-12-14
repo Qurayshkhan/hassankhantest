@@ -93,11 +93,11 @@ class QuotationController extends Controller
             'items' => 'required|array|min:1',
             'items.*.id' => 'nullable|integer|exists:quotation_items,id',
             'items.*.pr' => 'nullable|string|max:255',
-            'items.*.description' => 'required|string|max:50000',
-            'items.*.unit' => 'nullable|string|max:50',
-            'items.*.quantity' => 'required|numeric|min:0.01',
-            'items.*.rate_per_unit' => 'required|numeric|min:0.01',
-            'items.*.line_total' => 'nullable|numeric|min:0',
+            'items.*.description' => 'required|string',
+            'items.*.unit' => 'nullable|string',
+            'items.*.quantity' => 'required',
+            'items.*.rate_per_unit' => 'required',
+            'items.*.line_total' => 'nullable',
         ]);
 
         try {
