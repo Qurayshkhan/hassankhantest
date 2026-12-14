@@ -53,9 +53,9 @@ class SesController extends Controller
             'items' => 'nullable|array|min:1',
             'items.*.description' => 'required|string|max:50000',
             'items.*.unit' => 'nullable|string|max:50',
-            'items.*.quantity' => 'required|numeric',
-            'items.*.rate' => 'required|numeric',
-            'items.*.amount' => 'required|numeric',
+            'items.*.quantity' => 'required',
+            'items.*.rate' => 'required',
+            'items.*.amount' => 'required',
         ]);
 
         try {

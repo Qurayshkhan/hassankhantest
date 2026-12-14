@@ -46,9 +46,9 @@ class QuotationController extends Controller
             'items.*.pr' => 'nullable|string|max:255',
             'items.*.description' => 'required|string',
             'items.*.unit' => 'nullable|string|max:50',
-            'items.*.quantity' => 'required|numeric',
-            'items.*.rate_per_unit' => 'required|numeric',
-            'items.*.line_total' => 'nullable|numeric',
+            'items.*.quantity' => 'required',
+            'items.*.rate_per_unit' => 'required',
+            'items.*.line_total' => 'nullable',
         ]);
 
         try {

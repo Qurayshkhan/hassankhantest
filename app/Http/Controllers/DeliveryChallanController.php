@@ -47,7 +47,7 @@ class DeliveryChallanController extends Controller
             'items' => 'nullable|array|min:1',
             'items.*.description' => 'required|string',
             'items.*.unit' => 'nullable|string',
-            'items.*.quantity' => 'required|numeric',
+            'items.*.quantity' => 'required',
         ]);
         try {
 
