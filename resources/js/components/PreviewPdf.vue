@@ -1,9 +1,13 @@
 <script setup>
-import { onBeforeUnmount, ref } from 'vue';
+import { nextTick, onBeforeUnmount, ref } from 'vue';
 import axios from 'axios';
+import * as pdfjsLib from 'pdfjs-dist';
+import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import Button from '@/components/ui/button/Button.vue';
 import Modal from '@/components/Modal.vue';
 import { Eye, Download, Loader2, X, Send } from '@lucide/vue';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
 const props = defineProps({
     previewUrl: {
@@ -25,9 +29,19 @@ const props = defineProps({
 });
 
 const loadingPreview = ref(false);
+const renderingPages = ref(false);
 const downloading = ref(false);
 const showModal = ref(false);
 const objectUrl = ref('');
+const isMobile = ref(false);
+const canvasContainer = ref(null);
+
+function detectMobile() {
+    return (
+        /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+        window.innerWidth < 768
+    );
+}
 
 function clearObjectUrl() {
     if (objectUrl.value) {
@@ -36,9 +50,16 @@ function clearObjectUrl() {
     }
 }
 
+function clearCanvases() {
+    if (canvasContainer.value) {
+        canvasContainer.value.innerHTML = '';
+    }
+}
+
 function closeModal() {
     showModal.value = false;
     clearObjectUrl();
+    clearCanvases();
 }
 
 function getFilenameFromHeader(disposition, fallback) {
@@ -56,11 +77,54 @@ function appendPreviewQuery(url) {
     return `${url}${separator}preview=1`;
 }
 
+async function renderBlobToCanvases(blob) {
+    await nextTick();
+    if (!canvasContainer.value) return;
+
+    renderingPages.value = true;
+    clearCanvases();
+
+    try {
+        const arrayBuffer = await blob.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const containerWidth =
+            canvasContainer.value.clientWidth || window.innerWidth - 48;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+            const page = await pdf.getPage(pageNum);
+            const unscaledViewport = page.getViewport({ scale: 1 });
+            const scale = containerWidth / unscaledViewport.width;
+            const viewport = page.getViewport({ scale });
+
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+
+            canvas.style.width = `${Math.floor(viewport.width)}px`;
+            canvas.style.height = `${Math.floor(viewport.height)}px`;
+            canvas.width = Math.floor(viewport.width * dpr);
+            canvas.height = Math.floor(viewport.height * dpr);
+            canvas.className = 'mb-3 block rounded bg-white shadow-sm';
+
+            context.setTransform(dpr, 0, 0, dpr, 0, 0);
+            canvasContainer.value.appendChild(canvas);
+
+            await page.render({ canvasContext: context, viewport }).promise;
+        }
+    } catch (error) {
+        console.error('Mobile PDF canvas render failed:', error);
+    } finally {
+        renderingPages.value = false;
+    }
+}
+
 const openPreview = async () => {
     if (!props.previewUrl || loadingPreview.value) return;
 
     loadingPreview.value = true;
     clearObjectUrl();
+    clearCanvases();
+    isMobile.value = detectMobile();
 
     try {
         const response = await axios({
@@ -76,6 +140,10 @@ const openPreview = async () => {
         const blob = new Blob([response.data], { type: 'application/pdf' });
         objectUrl.value = window.URL.createObjectURL(blob);
         showModal.value = true;
+
+        if (isMobile.value) {
+            await renderBlobToCanvases(blob);
+        }
     } catch (error) {
         console.error('PDF preview failed:', error);
     } finally {
@@ -126,12 +194,7 @@ onBeforeUnmount(() => {
 });
 
 const shareViaGmail = (fileName) => {
-    // const docNumber = invoice?.invoice_number ?? invoice?.id ?? '';
-    // const customerName = invoice?.company?.name ?? 'Customer';
-    // const invoiceDate = formatDate(invoice?.date);
-
     const subject = fileName;
-
     openGmailCompose({ subject });
 };
 
@@ -149,25 +212,32 @@ function openGmailCompose({ subject = '', body = '', to = '' }) {
 
 <template>
     <div class="inline-flex">
-        <Button type="button" variant="ghost" size="sm" :disabled="loadingPreview" :title="`Preview ${title}`"
-            class="cursor-pointer" @click="openPreview">
+        <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            :disabled="loadingPreview"
+            :title="`Preview ${title}`"
+            class="cursor-pointer"
+            @click="openPreview"
+        >
             <Loader2 v-if="loadingPreview" class="h-4 w-4 animate-spin" />
             <Eye v-else class="h-4 w-4" />
         </Button>
 
         <Modal :show="showModal" maxWidth="7xl" @close="closeModal">
-            <div class="flex h-[85vh] flex-col p-6">
+            <div class="flex h-[85vh] flex-col p-4 sm:p-6">
                 <div class="mb-4 flex items-center justify-between gap-3">
                     <div class="min-w-0">
-                        <h2 class="truncate text-lg font-medium text-foreground">
+                        <h2 class="truncate text-base sm:text-lg font-medium text-foreground">
                             {{ title }}
                         </h2>
-                        <p class="truncate text-sm text-muted-foreground">
+                        <p class="truncate text-xs sm:text-sm text-muted-foreground">
                             {{ filename }}
                         </p>
                     </div>
 
-                    <div class="flex items-center gap-2">
+                    <div class="flex shrink-0 items-center gap-1 sm:gap-2">
                         <Button
                             type="button"
                             size="sm"
@@ -176,25 +246,57 @@ function openGmailCompose({ subject = '', body = '', to = '' }) {
                             @click="handleDownload"
                             variant="ghost"
                         >
-                            <Loader2 v-if="downloading" class="animate-spin" />
-                            <Download v-else  />
-
+                            <Loader2 v-if="downloading" class="h-4 w-4 animate-spin" />
+                            <Download v-else class="h-4 w-4" />
                         </Button>
 
-                        <Button type="button" variant="ghost" size="sm" title="Share via Gmail" class="cursor-pointer"
-                            @click="shareViaGmail(filename)">
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            title="Share via Gmail"
+                            class="cursor-pointer"
+                            @click="shareViaGmail(filename)"
+                        >
                             <Send class="h-4 w-4" />
                         </Button>
 
-                        <Button type="button" variant="ghost" size="icon" aria-label="Close PDF preview"
-                            class="cursor-pointer" @click="closeModal">
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            aria-label="Close PDF preview"
+                            class="cursor-pointer"
+                            @click="closeModal"
+                        >
                             <X class="h-4 w-4" />
                         </Button>
                     </div>
                 </div>
 
-                <div class="min-h-0 flex-1 overflow-hidden rounded-md border bg-muted/30">
-                    <iframe v-if="objectUrl" :src="objectUrl" :title="title" class="h-full w-full border-0" />
+                <div class="relative min-h-0 flex-1 overflow-hidden rounded-md border bg-muted/30">
+                    <!-- Desktop: Native Iframe -->
+                    <iframe
+                        v-if="!isMobile && objectUrl"
+                        :src="objectUrl"
+                        :title="title"
+                        class="h-full w-full border-0"
+                    />
+
+                    <!-- Mobile: Canvas Pages via PDF.js -->
+                    <div
+                        v-else-if="isMobile"
+                        class="h-full overflow-y-auto p-3"
+                    >
+                        <div
+                            v-if="renderingPages"
+                            class="flex items-center justify-center py-8 text-sm text-muted-foreground"
+                        >
+                            <Loader2 class="mr-2 h-4 w-4 animate-spin" />
+                            Rendering PDF...
+                        </div>
+                        <div ref="canvasContainer" />
+                    </div>
                 </div>
             </div>
         </Modal>
