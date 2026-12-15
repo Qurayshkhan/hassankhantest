@@ -88,7 +88,7 @@ async function renderBlobToCanvases(blob) {
         const arrayBuffer = await blob.arrayBuffer();
         const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
         const containerWidth =
-            canvasContainer.value.clientWidth || window.innerWidth - 48;
+            canvasContainer.value.clientWidth || window.innerWidth - 64;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
         for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
@@ -100,11 +100,17 @@ async function renderBlobToCanvases(blob) {
             const canvas = document.createElement('canvas');
             const context = canvas.getContext('2d');
 
-            canvas.style.width = `${Math.floor(viewport.width)}px`;
-            canvas.style.height = `${Math.floor(viewport.height)}px`;
-            canvas.width = Math.floor(viewport.width * dpr);
-            canvas.height = Math.floor(viewport.height * dpr);
-            canvas.className = 'mb-3 block rounded bg-white shadow-sm';
+            const displayWidth = Math.floor(viewport.width);
+            const displayHeight = Math.floor(viewport.height);
+
+            canvas.style.width = `${displayWidth}px`;
+            canvas.style.height = `${displayHeight}px`;
+            canvas.width = Math.floor(displayWidth * dpr);
+            canvas.height = Math.floor(displayHeight * dpr);
+            canvas.className =
+                pageNum < pdf.numPages
+                    ? 'mb-3 block rounded bg-white shadow-sm'
+                    : 'block rounded bg-white shadow-sm';
 
             context.setTransform(dpr, 0, 0, dpr, 0, 0);
             canvasContainer.value.appendChild(canvas);
@@ -226,8 +232,9 @@ function openGmailCompose({ subject = '', body = '', to = '' }) {
         </Button>
 
         <Modal :show="showModal" maxWidth="7xl" @close="closeModal">
-            <div class="flex h-[85vh] flex-col p-4 sm:p-6">
-                <div class="mb-4 flex items-center justify-between gap-3">
+            <div class="flex max-h-[85vh] flex-col p-4 sm:p-6">
+                <!-- Header -->
+                <div class="mb-3 flex shrink-0 items-center justify-between gap-3">
                     <div class="min-w-0">
                         <h2 class="truncate text-base sm:text-lg font-medium text-foreground">
                             {{ title }}
@@ -274,29 +281,31 @@ function openGmailCompose({ subject = '', body = '', to = '' }) {
                     </div>
                 </div>
 
-                <div class="relative min-h-0 flex-1 overflow-hidden rounded-md border bg-muted/30">
-                    <!-- Desktop: Native Iframe -->
+                <!-- Desktop: Fixed height iframe -->
+                <div
+                    v-if="!isMobile && objectUrl"
+                    class="h-[72vh] w-full overflow-hidden rounded-md border bg-muted/30"
+                >
                     <iframe
-                        v-if="!isMobile && objectUrl"
                         :src="objectUrl"
                         :title="title"
                         class="h-full w-full border-0"
                     />
+                </div>
 
-                    <!-- Mobile: Canvas Pages via PDF.js -->
+                <!-- Mobile: Fits content height up to max scroll area, no empty bottom gap -->
+                <div
+                    v-else-if="isMobile"
+                    class="max-h-[68vh] w-full overflow-y-auto rounded-md border bg-muted/30 p-2.5"
+                >
                     <div
-                        v-else-if="isMobile"
-                        class="h-full overflow-y-auto p-3"
+                        v-if="renderingPages"
+                        class="flex items-center justify-center py-6 text-sm text-muted-foreground"
                     >
-                        <div
-                            v-if="renderingPages"
-                            class="flex items-center justify-center py-8 text-sm text-muted-foreground"
-                        >
-                            <Loader2 class="mr-2 h-4 w-4 animate-spin" />
-                            Rendering PDF...
-                        </div>
-                        <div ref="canvasContainer" />
+                        <Loader2 class="mr-2 h-4 w-4 animate-spin" />
+                        Rendering PDF...
                     </div>
+                    <div ref="canvasContainer" class="flex flex-col items-center" />
                 </div>
             </div>
         </Modal>
