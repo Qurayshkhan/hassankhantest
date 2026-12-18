@@ -79,7 +79,7 @@ return [
     'theme' => [
         'light' => '#0d6efd',
         'dark' => '#0b1220',
-        'accent_dark' => '#5b9dff',
+        'accent_dark' => '#A7721C',
         'background' => '#ffffff',
     ],
 
