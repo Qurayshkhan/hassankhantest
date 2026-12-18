@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f0b50448cd6ba2295dafb5088393f33f",
+    "content-hash": "6927e1c486c97bb52f3040ddd0af375a",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -3756,6 +3756,163 @@
                 }
             ],
             "time": "2026-11-07T03:57:16+00:00"
+        },
+        {
+            "name": "nyoncode/laravel-package-toolkit",
+            "version": "2.6.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/NyonCode/laravel-package-toolkit.git",
+                "reference": "055880c00d938dd0ea5da111f4c1b2bd4364c8b3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/NyonCode/laravel-package-toolkit/zipball/055880c00d938dd0ea5da111f4c1b2bd4364c8b3",
+                "reference": "055880c00d938dd0ea5da111f4c1b2bd4364c8b3",
+                "shasum": ""
+            },
+            "require": {
+                "composer-runtime-api": "^2.0",
+                "illuminate/support": "^12.61.1|^13.12.0",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "larastan/larastan": "^3.0",
+                "laravel/octane": "^2.12",
+                "laravel/pint": "^1.29",
+                "mockery/mockery": "^1.5",
+                "orchestra/testbench": "^10.0|^11.0",
+                "pestphp/pest": "^3.1|^4.0",
+                "pestphp/pest-plugin-laravel": "^3.0|^4.0",
+                "phpstan/phpstan": "^2.2"
+            },
+            "bin": [
+                "bin/package-toolkit-ai"
+            ],
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "NyonCode\\LaravelPackageToolkit\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ondřej Nyklíček",
+                    "email": "ondrej@nyoncode.cz",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Tools for easy creating Laravel packages",
+            "homepage": "https://github.com/NyonCode/laravel-package-toolkit",
+            "keywords": [
+                "laravel",
+                "laravel-package-tool",
+                "nyoncode",
+                "package",
+                "toolkit"
+            ],
+            "support": {
+                "issues": "https://github.com/NyonCode/laravel-package-toolkit/issues",
+                "source": "https://github.com/NyonCode/laravel-package-toolkit/tree/2.6.0"
+            },
+            "time": "2026-11-07T08:04:29+00:00"
+        },
+        {
+            "name": "nyoncode/laravel-pwa",
+            "version": "v1.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/NyonCode/laravel-pwa.git",
+                "reference": "c0706051aa5798578530d575ec47c8a38d2e745e"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/NyonCode/laravel-pwa/zipball/c0706051aa5798578530d575ec47c8a38d2e745e",
+                "reference": "c0706051aa5798578530d575ec47c8a38d2e745e",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/support": "^12.0|^13.0",
+                "nyoncode/laravel-package-toolkit": "^2.5",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "driftingly/rector-laravel": "^2.7",
+                "larastan/larastan": "^3.0",
+                "laravel/pint": "^1.24",
+                "minishlink/web-push": "^10.0|^11.0",
+                "nyoncode/laravel-package-console": "^1.0",
+                "orchestra/testbench": "^10.0|^11.0",
+                "pestphp/pest": "^3.8|^4.0",
+                "pestphp/pest-plugin-laravel": "^3.2|^4.0",
+                "rector/rector": "^2.8"
+            },
+            "suggest": {
+                "ext-gd": "Required to generate icons from PNG with pwa:icons",
+                "ext-imagick": "Required to generate icons from SVG with pwa:icons",
+                "minishlink/web-push": "Required to send web push notifications (pwa.push.enabled)"
+            },
+            "bin": [
+                "bin/pwa-ai"
+            ],
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "NyonCode\\LaravelPwa\\PwaServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "NyonCode\\LaravelPwa\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ondřej Nyklíček",
+                    "email": "ondrej@nyoncode.cz",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Production-grade PWA for Laravel: offline-first service worker with per-user caches and cache rules, persistent login, maintenance screen, kill switch, web push notifications and per-tenant manifests.",
+            "homepage": "https://github.com/NyonCode/laravel-pwa",
+            "keywords": [
+                "cache",
+                "inertia",
+                "installable",
+                "ios",
+                "laravel",
+                "livewire",
+                "maintenance-mode",
+                "manifest",
+                "mcp",
+                "multi-tenant",
+                "notifications",
+                "offline",
+                "offline-first",
+                "progressive-web-app",
+                "push-notifications",
+                "pwa",
+                "service-worker",
+                "web-app-manifest",
+                "web-push"
+            ],
+            "support": {
+                "docs": "https://nyoncode.github.io/laravel-pwa/",
+                "issues": "https://github.com/NyonCode/laravel-pwa/issues",
+                "security": "https://github.com/NyonCode/laravel-pwa/security/policy",
+                "source": "https://github.com/NyonCode/laravel-pwa"
+            },
+            "time": "2026-11-23T15:25:38+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
