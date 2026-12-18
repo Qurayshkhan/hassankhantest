@@ -25,11 +25,11 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'name' => env('PWA_NAME', env('APP_NAME', 'Laravel')),
+    'name' => env('PWA_NAME', env('APP_NAME', 'Tahir Amin Enterprises')),
 
-    'short_name' => env('PWA_SHORT_NAME'),
+    'short_name' => env('PWA_SHORT_NAME', "TAE"),
 
-    'description' => env('PWA_DESCRIPTION'),
+    'description' => env('PWA_DESCRIPTION', "We deal in all types of general items, including safety equipment, electronics, machinery tools, rubber and plastic goods, bearings, cleaning equipment, office stationery, and all types of steel items."),
 
     'id' => '/',
 
