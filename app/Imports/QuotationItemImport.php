@@ -24,7 +24,7 @@ class QuotationItemImport implements ToModel, WithHeadingRow
         }
 
         $quantity = (float) ($row['quantity'] ?? 0);
-        $rate = (float) ($row['rate_per_unit'] ?? 0);
+        $rate = (float) ($row['price_per_unit'] ?? 0);
 
         return new QuotationItem([
             'quotation_id' => $this->quotationId,

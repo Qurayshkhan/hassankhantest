@@ -1,6 +1,8 @@
 <script setup>
 import ItemDescriptionEditor from '@/components/ItemDescriptionEditor.vue';
 import { computed, ref } from 'vue';
+import { useSortableItems } from '@/composables/useSortableItems';
+const itemsContainer = ref(null);
 import { Form, Head, Link } from '@inertiajs/vue3';
 import {
     Card,
@@ -62,8 +64,8 @@ function createItem(existing = null) {
         pr: '',
         description: '',
         unit: 'Each',
-        quantity: '',
-        rate_per_unit: '',
+        quantity: 0.00,
+        rate_per_unit: 0.00,
     };
 }
 
@@ -118,6 +120,7 @@ defineOptions({
         ],
     },
 });
+useSortableItems(items, itemsContainer);
 </script>
 
 <template>
@@ -136,7 +139,7 @@ defineOptions({
                     </CardTitle>
                 </div>
                 <Button type="button" variant="outline" size="sm" as-child>
-                    <Link :href="quotationRoutes.index ? deliveryChallanRoutes.index.url() : '/quotations'">
+                    <Link :href="quotationRoutes.index ? quotationRoutes.index.url() : '/quotations'">
                         <ArrowLeft class="mr-1.5 h-4 w-4" />
                         Back
                     </Link>
@@ -146,6 +149,7 @@ defineOptions({
             <CardContent>
                 <Form v-bind="QuotationController.update.form({ quotation: quotation.id })"
                     v-slot="{ errors, processing }">
+
                     <div class="grid gap-4 sm:grid-cols-3">
                         <div class="flex flex-col gap-1.5">
                             <Label for="company_id">Customer</Label>
@@ -163,29 +167,27 @@ defineOptions({
                                     </SelectGroup>
                                 </SelectContent>
                             </Select>
-                            <InputError class="mt-2" :message="errors.company_id" />
+                            <InputError class="mt-1" :message="errors.company_id" />
                         </div>
 
                         <div class="flex flex-col gap-1.5">
-                            <div class="flex flex-col gap-1.5">
-                                <Label for="date">Date</Label>
-                                <VueDatePicker v-model="quotationDate" uid="date" placeholder="dd/mm/yyyy"
-                                    :formats="{ input: 'dd/MM/yyyy' }" :time-config="{ enableTimePicker: false }"
-                                    :auto-apply="true" />
-                                <input type="hidden" name="date" :value="formatDisplayDate(quotationDate)" />
-                                <InputError class="mt-2" :message="errors.date" />
-                            </div>
+                            <Label for="date">Date</Label>
+                            <VueDatePicker v-model="quotationDate" uid="date" placeholder="dd/mm/yyyy"
+                                :formats="{ input: 'dd/MM/yyyy' }" :time-config="{ enableTimePicker: false }"
+                                :auto-apply="true" />
+                            <input type="hidden" name="date" :value="formatDisplayDate(quotationDate)" />
+                            <InputError class="mt-1" :message="errors.date" />
                         </div>
 
                         <div class="flex flex-col gap-1.5">
                             <Label for="validity">Validity (Days)</Label>
                             <Input id="validity" v-model="validityDays" name="validity" type="number" min="1"
                                 placeholder="e.g. 7" />
-                            <InputError class="mt-2" :message="errors.validity" />
+                            <InputError class="mt-1" :message="errors.validity" />
                         </div>
                     </div>
 
-                    <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+                    <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t pt-6">
                         <div>
                             <h2 class="text-lg font-semibold">Items</h2>
                             <p class="text-sm text-muted-foreground">
@@ -200,87 +202,100 @@ defineOptions({
 
                     <InputError class="mt-2" :message="errors.items" />
 
-                    <div class="mt-4 space-y-4">
+                    <div ref="itemsContainer" class="mt-4 space-y-4">
                         <div v-for="(item, index) in items" :key="item.key"
-                            class="grid gap-4 rounded-lg border p-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1.2fr)_auto]">
+                            class="sortable-item overflow-hidden rounded-lg border bg-card shadow-xs">
                             <input v-if="item.dbId" type="hidden" :name="`items[${index}][id]`" :value="item.dbId" />
 
-                            <div class="flex flex-col gap-1.5">
-                                <Label :for="`item-pr-${item.key}`">PR</Label>
-                                <Input :id="`item-pr-${item.key}`" v-model="item.pr" :name="`items[${index}][pr]`"
-                                    placeholder="PR number" />
-                                <InputError class="mt-1" :message="errors[`items.${index}.pr`]" />
-                            </div>
-
-                            <div class="flex flex-col gap-1.5">
-                                <Label :for="`item-description-${item.key}`">Description</Label>
-                                <ItemDescriptionEditor :id="`item-description-${item.id ?? item.key}`" v-model="item.description" :name="`items[${index}][description]`" />
-                                <InputError class="mt-1" :message="errors[`items.${index}.description`]" />
-                            </div>
-
-                            <div class="flex flex-col gap-1.5">
-                                <Label :for="`item-unit-${item.key}`">Unit</Label>
-                                <Select :id="`item-unit-${item.key}`" v-model="item.unit"
-                                    :name="`items[${index}][unit]`">
-                                    <SelectTrigger class="w-full">
-                                        <SelectValue placeholder="Unit" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectGroup>
-                                            <SelectLabel>Unit</SelectLabel>
-                                            <SelectItem value="Each">Each</SelectItem>
-                                            <SelectItem value="Pcs">Pcs</SelectItem>
-                                            <SelectItem value="Kg">Kg</SelectItem>
-                                            <SelectItem value="Box">Box</SelectItem>
-                                            <SelectItem value="Meter">
-                                                Meter
-                                            </SelectItem>
-                                        </SelectGroup>
-                                    </SelectContent>
-                                </Select>
-                                <InputError class="mt-1" :message="errors[`items.${index}.unit`]" />
-                            </div>
-
-                            <div class="flex flex-col gap-1.5">
-                                <Label :for="`item-quantity-${item.key}`">Quantity</Label>
-                                <Input :id="`item-quantity-${item.key}`" v-model="item.quantity"
-                                    :name="`items[${index}][quantity]`" type="number" min="0" step="any"
-                                    placeholder="0" />
-                                <InputError class="mt-1" :message="errors[`items.${index}.quantity`]" />
-                            </div>
-
-                            <div class="flex flex-col gap-1.5">
-                                <Label :for="`item-rate-${item.key}`">Rate / Unit</Label>
-                                <Input :id="`item-rate-${item.key}`" v-model="item.rate_per_unit"
-                                    :name="`items[${index}][rate_per_unit]`" type="number" min="0" step="any"
-                                    placeholder="0.00" />
-                                <InputError class="mt-1" :message="errors[`items.${index}.rate_per_unit`]" />
-                            </div>
-
-                            <div class="flex flex-col gap-1.5">
-                                <Label :for="`item-line-total-${item.key}`">Line Total</Label>
-                                <Input :id="`item-line-total-${item.key}`" :model-value="getLineTotal(item).toFixed(2)"
-                                    :name="`items[${index}][line_total]`" type="number" step="any" readonly
-                                    class="bg-muted/50 font-medium" />
-                            </div>
-
-                            <div class="flex items-end justify-end">
-                                <Button type="button" variant="outline" size="icon"
+                            <div class="item-drag-handle flex cursor-grab items-center justify-between border-b bg-muted/40 px-4 py-2.5 active:cursor-grabbing">
+                                <span class="text-sm font-medium text-foreground">
+                                    Item #{{ index + 1 }}
+                                </span>
+                                <Button type="button" variant="ghost" size="sm"
+                                    class="h-8 gap-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
                                     :aria-label="`Remove item ${index + 1}`" @click="removeItem(item.key)">
                                     <Trash2 class="h-4 w-4" />
+                                    <span class="hidden sm:inline">Remove</span>
                                 </Button>
+                            </div>
+
+                            <div class="space-y-4 p-4">
+                                <div class="flex min-w-0 flex-col gap-1.5">
+                                    <Label :for="`item-description-${item.id ?? item.key}`">Description</Label>
+                                    <div class="min-w-0 w-full">
+                                        <ItemDescriptionEditor :id="`item-description-${item.id ?? item.key}`"
+                                            v-model="item.description" :name="`items[${index}][description]`" />
+                                    </div>
+                                    <InputError class="mt-1" :message="errors[`items.${index}.description`]" />
+                                </div>
+                                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                                    <div class="flex flex-col gap-1.5">
+                                        <Label :for="`item-pr-${item.key}`">PR</Label>
+                                        <Input :id="`item-pr-${item.key}`" v-model="item.pr"
+                                            :name="`items[${index}][pr]`" placeholder="PR number" />
+                                        <InputError class="mt-1" :message="errors[`items.${index}.pr`]" />
+                                    </div>
+
+                                    <div class="flex flex-col gap-1.5">
+                                        <Label :for="`item-unit-${item.key}`">Unit</Label>
+                                        <Select :id="`item-unit-${item.key}`" v-model="item.unit"
+                                            :name="`items[${index}][unit]`">
+                                            <SelectTrigger class="w-full">
+                                                <SelectValue placeholder="Unit" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectGroup>
+                                                    <SelectLabel>Unit</SelectLabel>
+                                                    <SelectItem value="Each">Each</SelectItem>
+                                                    <SelectItem value="Pcs">Pcs</SelectItem>
+                                                    <SelectItem value="Kg">Kg</SelectItem>
+                                                    <SelectItem value="Box">Box</SelectItem>
+                                                    <SelectItem value="Meter">Meter</SelectItem>
+                                                </SelectGroup>
+                                            </SelectContent>
+                                        </Select>
+                                        <InputError class="mt-1" :message="errors[`items.${index}.unit`]" />
+                                    </div>
+
+                                    <div class="flex flex-col gap-1.5">
+                                        <Label :for="`item-quantity-${item.key}`">Quantity</Label>
+                                        <Input :id="`item-quantity-${item.key}`" v-model="item.quantity"
+                                            :name="`items[${index}][quantity]`" type="number" min="0" step="any"
+                                            placeholder="0" />
+                                        <InputError class="mt-1" :message="errors[`items.${index}.quantity`]" />
+                                    </div>
+
+                                    <div class="flex flex-col gap-1.5">
+                                        <Label :for="`item-rate-${item.key}`">Rate / Unit</Label>
+                                        <Input :id="`item-rate-${item.key}`" v-model="item.rate_per_unit"
+                                            :name="`items[${index}][rate_per_unit]`" type="number" min="0" step="any"
+                                            placeholder="0.00" />
+                                        <InputError class="mt-1" :message="errors[`items.${index}.rate_per_unit`]" />
+                                    </div>
+
+                                    <div class="flex flex-col gap-1.5">
+                                        <Label :for="`item-line-total-${item.key}`">Line Total</Label>
+                                        <Input :id="`item-line-total-${item.key}`"
+                                            :model-value="getLineTotal(item).toFixed(2)"
+                                            :name="`items[${index}][line_total]`" type="number" step="any" readonly
+                                            class="bg-muted/50 font-semibold tabular-nums" />
+                                    </div>
+                                </div>
+
+
+
                             </div>
                         </div>
                     </div>
 
-                    <div class="mt-6 flex items-center justify-end border-t pt-4">
-                        <div class="text-right">
-                            <span class="text-sm text-muted-foreground">Total Amount: </span>
-                            <span class="text-lg font-semibold">{{ grandTotal.toFixed(2) }}</span>
-                        </div>
-                    </div>
 
-                    <div class="mt-6 flex items-center justify-end gap-2">
+                    <div
+                        class="mt-6 flex flex-col items-end justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center">
+                        <div class="rounded-lg border bg-muted/40 px-4 py-2.5 text-right sm:text-left">
+                            <span class="text-sm text-muted-foreground">Total Amount: </span>
+                            <span class="text-xl font-bold tabular-nums">{{ grandTotal.toFixed(2) }}</span>
+                        </div>
+
                         <Button type="submit" variant="default" :disabled="processing">
                             <Save class="mr-2 h-4 w-4" />
                             {{ processing ? 'Updating...' : 'Update Quotation' }}

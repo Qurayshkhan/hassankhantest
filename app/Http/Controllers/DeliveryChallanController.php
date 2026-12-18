@@ -67,8 +67,9 @@ class DeliveryChallanController extends Controller
             }
             if (!empty($validatedData['items']) && is_array($validatedData['items'])) {
 
-                foreach ($validatedData['items'] as $item) {
+                foreach ($validatedData['items'] as $position => $item) {
                     $deliveryChallan->items()->create([
+                        'position' => $position,
                         'description' => $item['description'] ?? null,
                         'quantity' => $item['quantity'] ?? 0,
                         'unit' => $item['unit'] ?? 'Each',
@@ -152,11 +153,12 @@ class DeliveryChallanController extends Controller
             $submittedItems = $validatedData['items'] ?? [];
             $keptIds = [];
 
-            foreach ($submittedItems as $itemData) {
+            foreach ($submittedItems as $position => $itemData) {
                 if (!empty($itemData['id'])) {
                     $existingItem = $deliveryChallan->items()->where('id', $itemData['id'])->first();
                     if ($existingItem) {
                         $existingItem->update([
+                            'position' => $position,
                             'description' => $itemData['description'],
                             'unit' => $itemData['unit'] ?? 'Each',
                             'quantity' => $itemData['quantity'],
@@ -165,6 +167,7 @@ class DeliveryChallanController extends Controller
                     }
                 } else {
                     $createdItem = $deliveryChallan->items()->create([
+                        'position' => $position,
                         'description' => $itemData['description'],
                         'unit' => $itemData['unit'] ?? 'Each',
                         'quantity' => $itemData['quantity'],

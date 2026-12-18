@@ -70,11 +70,12 @@ class QuotationRepository
     {
         $keptItemIds = [];
 
-        foreach ($items as $item) {
+        foreach ($items as $position => $item) {
             $quantity = (float) $item['quantity'];
             $rate = (float) $item['rate_per_unit'];
 
             $payload = [
+                'position' => $position,
                 'pr' => $item['pr'] ?? null,
                 'description' => $item['description'],
                 'unit' => $item['unit'] ?? 'Each',

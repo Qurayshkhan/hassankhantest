@@ -1,6 +1,8 @@
 <script setup>
 import ItemDescriptionEditor from '@/components/ItemDescriptionEditor.vue';
 import { computed, ref } from 'vue';
+import { useSortableItems } from '@/composables/useSortableItems';
+const itemsContainer = ref(null);
 import { Form, Head } from '@inertiajs/vue3';
 import {
     Card,
@@ -39,8 +41,8 @@ function createItem() {
         id: `${Date.now()}-${Math.random()}`,
         description: '',
         unit: 'Each',
-        quantity: '',
-        rate: '',
+        quantity: 0.00,
+        rate: 0.00,
     };
 }
 
@@ -111,6 +113,7 @@ function formatDisplayDate(val) {
 
     return `${day}/${month}/${year}`;
 }
+useSortableItems(items, itemsContainer);
 </script>
 
 <template>
@@ -125,6 +128,7 @@ function formatDisplayDate(val) {
 
             <CardContent>
                 <Form v-bind="SesController.store.form()" v-slot="{ errors, processing }">
+
                     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         <div class="flex flex-col gap-1.5">
                             <Label for="company_id">Customer</Label>
@@ -142,40 +146,44 @@ function formatDisplayDate(val) {
                                     </SelectGroup>
                                 </SelectContent>
                             </Select>
-                            <InputError class="mt-2" :message="errors.company_id" />
+                            <InputError class="mt-1" :message="errors.company_id" />
                         </div>
 
                         <div class="flex flex-col gap-1.5">
                             <Label for="date">Date</Label>
-                            <VueDatePicker v-model="date" placeholder="dd/mm/yyyy" :formats="{ input: 'dd/MM/yyyy' }"
-                                :time-config="{ enableTimePicker: false }" :auto-apply="true" />
+                            <VueDatePicker v-model="date" uid="date" placeholder="dd/mm/yyyy"
+                                :formats="{ input: 'dd/MM/yyyy' }" :time-config="{ enableTimePicker: false }"
+                                :auto-apply="true" />
                             <input type="hidden" name="date" :value="formatDisplayDate(date)" />
-                            <InputError class="mt-2" :message="errors.date" />
+                            <InputError class="mt-1" :message="errors.date" />
                         </div>
 
                         <div class="flex flex-col gap-1.5">
                             <Label for="po_number">PO Number</Label>
                             <Input id="po_number" name="po_number" type="number" placeholder="Enter PO number" />
-                            <InputError class="mt-2" :message="errors.po_number" />
+                            <InputError class="mt-1" :message="errors.po_number" />
                         </div>
 
                         <div class="flex flex-col gap-1.5">
                             <Label for="rgp">RGP</Label>
                             <Input id="rgp" name="rgp" placeholder="Enter RGP" />
-                            <InputError class="mt-2" :message="errors.rgp" />
+                            <InputError class="mt-1" :message="errors.rgp" />
                         </div>
 
                         <div class="flex flex-col gap-1.5">
                             <Label for="igp">IGP</Label>
                             <Input id="igp" name="igp" placeholder="Enter IGP" />
-                            <InputError class="mt-2" :message="errors.igp" />
+                            <InputError class="mt-1" :message="errors.igp" />
                         </div>
                     </div>
 
-                    <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+
+                    <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t pt-6">
                         <div>
                             <h2 class="text-lg font-semibold">Items</h2>
-                            <p class="text-sm text-muted-foreground">Add one or more items to this SES.</p>
+                            <p class="text-sm text-muted-foreground">
+                                Add one or more items to this SES.
+                            </p>
                         </div>
                         <Button type="button" variant="outline" @click="addItem">
                             <Plus class="mr-2 h-4 w-4" />
@@ -183,69 +191,92 @@ function formatDisplayDate(val) {
                         </Button>
                     </div>
 
-                    <div class="mt-4 space-y-4">
+                    <InputError class="mt-2" :message="errors.items" />
+
+
+                    <div ref="itemsContainer" class="mt-4 space-y-4">
                         <div v-for="(item, index) in items" :key="item.id"
-                            class="grid gap-4 rounded-lg border p-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,2.2fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1.1fr)_auto]">
-                            <div class="flex flex-col gap-1.5">
-                                <Label :for="`item-description-${item.id}`">Description</Label>
-                                <ItemDescriptionEditor :id="`item-description-${item.id ?? item.key}`" v-model="item.description" :name="`items[${index}][description]`" />
-                                <InputError class="mt-1" :message="errors[`items.${index}.description`]" />
-                            </div>
+                            class="sortable-item overflow-hidden rounded-lg border bg-card shadow-xs">
 
-                            <div class="flex flex-col gap-1.5">
-                                <Label :for="`item-unit-${item.id}`">Unit</Label>
-                                <Select :id="`item-unit-${item.id}`" v-model="item.unit"
-                                    :name="`items[${index}][unit]`">
-                                    <SelectTrigger class="w-full">
-                                        <SelectValue placeholder="Unit" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectGroup>
-                                            <SelectLabel>Unit</SelectLabel>
-                                            <SelectItem value="Each">Each</SelectItem>
-                                            <SelectItem value="Pcs">Pcs</SelectItem>
-                                            <SelectItem value="Kg">Kg</SelectItem>
-                                            <SelectItem value="Box">Box</SelectItem>
-                                            <SelectItem value="Meter">Meter</SelectItem>
-                                        </SelectGroup>
-                                    </SelectContent>
-                                </Select>
-                            </div>
-
-                            <div class="flex flex-col gap-1.5">
-                                <Label :for="`item-quantity-${item.id}`">Quantity</Label>
-                                <Input :id="`item-quantity-${item.id}`" v-model="item.quantity"
-                                    :name="`items[${index}][quantity]`" type="number" min="0" step="any"
-                                    placeholder="0" />
-                                <InputError class="mt-1" :message="errors[`items.${index}.quantity`]" />
-                            </div>
-
-                            <div class="flex flex-col gap-1.5">
-                                <Label :for="`item-rate-${item.id}`">Rate</Label>
-                                <Input :id="`item-rate-${item.id}`" v-model="item.rate" :name="`items[${index}][rate]`"
-                                    type="number" min="0" step="any" placeholder="0.00" />
-                                <InputError class="mt-1" :message="errors[`items.${index}.rate`]" />
-                            </div>
-
-                            <div class="flex flex-col gap-1.5">
-                                <Label :for="`item-amount-${item.id}`">Amount</Label>
-                                <Input :id="`item-amount-${item.id}`" :model-value="formatNumber(getItemAmount(item))"
-                                    type="text" readonly class="bg-muted/50 font-medium" />
-                                <input type="hidden" :name="`items[${index}][amount]`"
-                                    :value="getItemAmount(item).toFixed(2)" />
-                                <InputError class="mt-1" :message="errors[`items.${index}.amount`]" />
-                            </div>
-
-                            <div class="flex items-end justify-end">
-                                <Button type="button" variant="outline" size="icon"
-                                    :aria-label="`Remove item ${index + 1}`" @click="removeItem(item.id)">
+                            <div class="item-drag-handle flex cursor-grab items-center justify-between border-b bg-muted/40 px-4 py-2.5 active:cursor-grabbing">
+                                <span class="text-sm font-medium text-foreground">
+                                    Item #{{ index + 1 }}
+                                </span>
+                                <Button type="button" variant="ghost" size="sm"
+                                    class="h-8 gap-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                                    :disabled="items.length === 1" :aria-label="`Remove item ${index + 1}`"
+                                    @click="removeItem(item.id)">
                                     <Trash2 class="h-4 w-4" />
+                                    <span class="hidden sm:inline">Remove</span>
                                 </Button>
+                            </div>
+
+
+                            <div class="space-y-4 p-4">
+                                <div class="flex min-w-0 flex-col gap-1.5">
+                                    <Label :for="`item-description-${item.id}`">Description</Label>
+                                    <div class="min-w-0 w-full">
+                                        <ItemDescriptionEditor :id="`item-description-${item.id}`"
+                                            v-model="item.description" :name="`items[${index}][description]`" />
+                                    </div>
+                                    <InputError class="mt-1" :message="errors[`items.${index}.description`]" />
+                                </div>
+                                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                                    <div class="flex flex-col gap-1.5">
+                                        <Label :for="`item-unit-${item.id}`">Unit</Label>
+                                        <Select :id="`item-unit-${item.id}`" v-model="item.unit"
+                                            :name="`items[${index}][unit]`">
+                                            <SelectTrigger class="w-full">
+                                                <SelectValue placeholder="Unit" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectGroup>
+                                                    <SelectLabel>Unit</SelectLabel>
+                                                    <SelectItem value="Each">Each</SelectItem>
+                                                    <SelectItem value="Pcs">Pcs</SelectItem>
+                                                    <SelectItem value="Kg">Kg</SelectItem>
+                                                    <SelectItem value="Box">Box</SelectItem>
+                                                    <SelectItem value="Meter">Meter</SelectItem>
+                                                </SelectGroup>
+                                            </SelectContent>
+                                        </Select>
+                                        <InputError class="mt-1" :message="errors[`items.${index}.unit`]" />
+                                    </div>
+
+                                    <div class="flex flex-col gap-1.5">
+                                        <Label :for="`item-quantity-${item.id}`">Quantity</Label>
+                                        <Input :id="`item-quantity-${item.id}`" v-model="item.quantity"
+                                            :name="`items[${index}][quantity]`" type="number" min="0" step="any"
+                                            placeholder="0" />
+                                        <InputError class="mt-1" :message="errors[`items.${index}.quantity`]" />
+                                    </div>
+
+                                    <div class="flex flex-col gap-1.5">
+                                        <Label :for="`item-rate-${item.id}`">Rate</Label>
+                                        <Input :id="`item-rate-${item.id}`" v-model="item.rate"
+                                            :name="`items[${index}][rate]`" type="number" min="0" step="any"
+                                            placeholder="0.00" />
+                                        <InputError class="mt-1" :message="errors[`items.${index}.rate`]" />
+                                    </div>
+
+                                    <div class="flex flex-col gap-1.5">
+                                        <Label :for="`item-amount-${item.id}`">Amount</Label>
+                                        <Input :id="`item-amount-${item.id}`"
+                                            :model-value="formatNumber(getItemAmount(item))" type="text" readonly
+                                            class="bg-muted/50 font-semibold tabular-nums" />
+                                        <input type="hidden" :name="`items[${index}][amount]`"
+                                            :value="getItemAmount(item).toFixed(2)" />
+                                        <InputError class="mt-1" :message="errors[`items.${index}.amount`]" />
+                                    </div>
+                                </div>
+
+
+
                             </div>
                         </div>
                     </div>
 
-                    <!-- Calculation Preview -->
+
                     <div class="mt-6 rounded-lg border bg-muted/30 p-4">
                         <div class="mb-3 flex items-center justify-between">
                             <h3 class="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
@@ -284,23 +315,26 @@ function formatDisplayDate(val) {
                         </div>
                     </div>
 
-                    <div class="mt-8 border-t pt-6">
-                        <h2 class="text-lg font-semibold">Signature</h2>
+
+                    <div class="mt-8 rounded-lg border bg-muted/20 p-4 sm:p-5">
+                        <h2 class="text-base font-semibold">Signature</h2>
                         <p class="mb-4 text-sm text-muted-foreground">Optional signature text or file.</p>
                         <div class="grid gap-4 sm:grid-cols-2">
                             <div class="flex flex-col gap-1.5">
                                 <Label for="signature_text">Signature Text</Label>
                                 <Input id="signature_text" name="signature_text"
                                     placeholder="Enter name or signature text" />
+                                <InputError class="mt-1" :message="errors.signature_text" />
                             </div>
                             <div class="flex flex-col gap-1.5">
                                 <Label for="signature_file">Signature File</Label>
                                 <Input id="signature_file" name="signature_file" type="file" accept="image/*,.pdf" />
+                                <InputError class="mt-1" :message="errors.signature_file" />
                             </div>
                         </div>
                     </div>
 
-                    <div class="mt-6 flex items-center justify-end gap-2">
+                    <div class="mt-6 flex items-center justify-end gap-2 border-t pt-6">
                         <Button type="submit" variant="default" :disabled="processing">
                             <Plus class="mr-2 h-4 w-4" />
                             {{ processing ? 'Saving...' : 'Create SES' }}

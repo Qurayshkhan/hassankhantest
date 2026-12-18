@@ -77,8 +77,9 @@ class SesRepository
 
         $keptIds = [];
 
-        foreach ($items as $item) {
+        foreach ($items as $position => $item) {
             $payload = [
+                'position' => $position,
                 'description' => $item['description'],
                 'unit' => $item['unit'] ?? 'Each',
                 'quantity' => (float) $item['quantity'],

@@ -9,8 +9,10 @@ use Maatwebsite\Excel\Concerns\WithHeadingRow;
 
 class InvoiceItemImport implements ToModel, WithHeadingRow
 {
-    public function __construct(private readonly int $invoiceId)
+    public $invoiceId;
+    public function __construct($invoiceId)
     {
+        $this->invoiceId = $invoiceId;
     }
 
     public function model(array $row): Model|null

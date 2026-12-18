@@ -22,6 +22,6 @@ class Ses extends Model
 
     public function items()
     {
-        return $this->hasMany(SesItem::class, 'ses_id', 'id');
+        return $this->hasMany(SesItem::class, 'ses_id', 'id')->orderBy('position')->orderBy('id');
     }
 }

@@ -23,6 +23,6 @@ class Invoice extends Model
 
     public function items()
     {
-        return $this->hasMany(InvoiceItem::class, 'invoice_id', 'id');
+        return $this->hasMany(InvoiceItem::class, 'invoice_id', 'id')->orderBy('position')->orderBy('id');
     }
 }

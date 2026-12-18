@@ -75,7 +75,7 @@ class InvoiceRepository
     {
         $keptIds = [];
 
-        foreach ($items as $item) {
+        foreach ($items as $position => $item) {
             $qty = (float) ($item['quantity'] ?? 0);
             $price = (float) ($item['price_per_unit'] ?? 0);
             $exclTax = round($qty * $price, 2);
@@ -83,6 +83,7 @@ class InvoiceRepository
             $lineTotal = round($exclTax + $gst18, 2);
 
             $payload = [
+                'position' => $position,
                 'description' => $item['description'],
                 'unit' => $item['unit'] ?? 'Each',
                 'quantity' => $qty,

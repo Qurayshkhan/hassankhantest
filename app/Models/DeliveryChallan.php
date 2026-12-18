@@ -20,7 +20,7 @@ class DeliveryChallan extends Model
     }
     public function items()
     {
-        return $this->hasMany(DeliveryChallanItem::class);
+        return $this->hasMany(DeliveryChallanItem::class)->orderBy('position')->orderBy('id');
     }
 
 }

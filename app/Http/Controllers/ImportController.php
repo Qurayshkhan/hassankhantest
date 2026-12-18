@@ -47,16 +47,12 @@ class ImportController extends Controller
 
             return to_route('imports.create');
 
-        } catch (\Throwable $e) {
+        } catch (\Exception $e) {
             DB::rollBack();
-
-            report($e);
-
             Inertia::flash('toast', [
                 'type' => 'error',
                 'message' => $e->getMessage()
             ]);
-
             return to_route('imports.create');
         }
     }

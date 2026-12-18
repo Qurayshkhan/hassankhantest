@@ -31,11 +31,11 @@ class ImportService
     {
         switch ($type) {
             case 'quotations':
-                return $this->bulkCreateQuotation($file, $date);
+                return $this->bulkCreateQuotationItems($file, $date);
             case 'delivery-challans':
-                // return $this->bulkCreateDeliveryChallan($file, $date);
+                return $this->bulkCreateDeliveryChallanItems($file, $date);
             case 'invoices':
-                // return $this->bulkCreateInvoice($file, $date);
+                return $this->bulkCreateInvoiceItems($file, $date);
             case 'ses':
                 // Handle ses import
                 break;
@@ -45,7 +45,7 @@ class ImportService
         }
     }
 
-    public function bulkCreateQuotation($file, $date)
+    public function bulkCreateQuotationItems($file, $date)
     {
 
         $quotation = $this->quotationRepository->create(['date' => Carbon::createFromFormat('d/m/Y', $date)->format('Y-m-d') , 'user_id' => Auth::id(), 'company_id' => 1, 'quotation_number' => $this->generateQuotationNumber(), 'validity' => 7]);
@@ -59,13 +59,13 @@ class ImportService
 
     }
 
-    public function bulkCreateDeliveryChallan($file, $date)
+    public function bulkCreateDeliveryChallanItems($file, $date)
     {
         $deliveryChallan = $this->deliveryChallanRepository->create([
             'user_id' => Auth::id(),
             'company_id' => 1,
             'challan_number' => $this->generateChallanNumber(),
-            'delivery_date' => Carbon::parse($date)->format('Y-m-d'),
+            'delivery_date' => Carbon::createFromFormat('d/m/Y',$date)->format('Y-m-d'),
         ]);
 
         Excel::import(new DeliveryChallanItemImport($deliveryChallan->id), $file);
@@ -73,13 +73,13 @@ class ImportService
         return $deliveryChallan;
     }
 
-    public function bulkCreateInvoice($file, $date)
+    public function bulkCreateInvoiceItems($file, $date)
     {
         $invoice = $this->invoiceRepository->create([
             'user_id' => Auth::id(),
             'company_id' => 1,
             'invoice_number' => $this->generateInvoiceNumber(),
-            'date' => Carbon::parse($date)->format('Y-m-d'),
+            'date' => Carbon::createFromFormat('d/m/Y',$date)->format('Y-m-d'),
         ]);
 
         Excel::import(new InvoiceItemImport($invoice->id), $file);

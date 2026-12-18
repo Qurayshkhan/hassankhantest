@@ -21,6 +21,6 @@ class Quotation extends Model
 
     public function items()
     {
-        return $this->hasMany(QuotationItem::class, 'quotation_id', 'id');
+        return $this->hasMany(QuotationItem::class, 'quotation_id', 'id')->orderBy('position')->orderBy('id');
     }
 }
