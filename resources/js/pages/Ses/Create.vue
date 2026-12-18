@@ -198,7 +198,8 @@ useSortableItems(items, itemsContainer);
                         <div v-for="(item, index) in items" :key="item.id"
                             class="sortable-item overflow-hidden rounded-lg border bg-card shadow-xs">
 
-                            <div class="item-drag-handle flex cursor-grab items-center justify-between border-b bg-muted/40 px-4 py-2.5 active:cursor-grabbing">
+                            <div
+                                class="item-drag-handle flex cursor-grab items-center justify-between border-b bg-muted/40 px-4 py-2.5 active:cursor-grabbing">
                                 <span class="text-sm font-medium text-foreground">
                                     Item #{{ index + 1 }}
                                 </span>
@@ -213,15 +214,16 @@ useSortableItems(items, itemsContainer);
 
 
                             <div class="space-y-4 p-4">
-                                <div class="flex min-w-0 flex-col gap-1.5">
-                                    <Label :for="`item-description-${item.id}`">Description</Label>
-                                    <div class="min-w-0 w-full">
-                                        <ItemDescriptionEditor :id="`item-description-${item.id}`"
-                                            v-model="item.description" :name="`items[${index}][description]`" />
+
+                                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                                    <div class="flex min-w-0 flex-col gap-1.5">
+                                        <Label :for="`item-description-${item.id}`">Description</Label>
+                                        <div class="min-w-0 w-full">
+                                            <ItemDescriptionEditor :id="`item-description-${item.id}`"
+                                                v-model="item.description" :name="`items[${index}][description]`" />
+                                        </div>
+                                        <InputError class="mt-1" :message="errors[`items.${index}.description`]" />
                                     </div>
-                                    <InputError class="mt-1" :message="errors[`items.${index}.description`]" />
-                                </div>
-                                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                                     <div class="flex flex-col gap-1.5">
                                         <Label :for="`item-unit-${item.id}`">Unit</Label>
                                         <Select :id="`item-unit-${item.id}`" v-model="item.unit"

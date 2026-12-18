@@ -271,7 +271,8 @@ useSortableItems(items, itemsContainer);
                             class="sortable-item overflow-hidden rounded-lg border bg-card shadow-xs">
                             <input v-if="item.dbId" type="hidden" :name="`items[${index}][id]`" :value="item.dbId" />
 
-                            <div class="item-drag-handle flex cursor-grab items-center justify-between border-b bg-muted/40 px-4 py-2.5 active:cursor-grabbing">
+                            <div
+                                class="item-drag-handle flex cursor-grab items-center justify-between border-b bg-muted/40 px-4 py-2.5 active:cursor-grabbing">
                                 <span class="text-sm font-medium text-foreground">
                                     Item #{{ index + 1 }}
                                 </span>
@@ -286,16 +287,17 @@ useSortableItems(items, itemsContainer);
 
 
                             <div class="space-y-4 p-4">
-                                <div class="flex min-w-0 flex-col gap-1.5">
-                                    <Label :for="`item-description-${item.dbId ?? item.key}`">Description</Label>
-                                    <div class="min-w-0 w-full">
-                                        <ItemDescriptionEditor :id="`item-description-${item.dbId ?? item.key}`"
-                                            v-model="item.description" :name="`items[${index}][description]`" />
-                                    </div>
-                                    <InputError class="mt-1" :message="errors[`items.${index}.description`]" />
-                                </div>
 
-                                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+                                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                                    <div class="flex min-w-0 flex-col gap-1.5">
+                                        <Label :for="`item-description-${item.dbId ?? item.key}`">Description</Label>
+                                        <div class="min-w-0 w-full">
+                                            <ItemDescriptionEditor :id="`item-description-${item.dbId ?? item.key}`"
+                                                v-model="item.description" :name="`items[${index}][description]`" />
+                                        </div>
+                                        <InputError class="mt-1" :message="errors[`items.${index}.description`]" />
+                                    </div>
                                     <div class="flex flex-col gap-1.5">
                                         <Label :for="`item-unit-${item.key}`">Unit</Label>
                                         <Select :id="`item-unit-${item.key}`" v-model="item.unit"

@@ -200,15 +200,16 @@ useSortableItems(items, itemsContainer);
 
                             <div class="space-y-4 p-4">
 
-                                <div class="flex min-w-0 flex-col gap-1.5">
-                                    <Label :for="`item-description-${item.id}`">Description</Label>
-                                    <div class="min-w-0 w-full">
-                                        <ItemDescriptionEditor :id="`item-description-${item.id}`"
-                                            v-model="item.description" :name="`items[${index}][description]`" />
+
+                                <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                                    <div class="flex min-w-0 flex-col gap-1.5">
+                                        <Label :for="`item-description-${item.id}`">Description</Label>
+                                        <div class="min-w-0 w-full">
+                                            <ItemDescriptionEditor :id="`item-description-${item.id}`"
+                                                v-model="item.description" :name="`items[${index}][description]`" />
+                                        </div>
+                                        <InputError class="mt-1" :message="errors[`items.${index}.description`]" />
                                     </div>
-                                    <InputError class="mt-1" :message="errors[`items.${index}.description`]" />
-                                </div>
-                                <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
                                     <div class="flex flex-col gap-1.5">
                                         <Label :for="`item-unit-${item.id}`">Unit</Label>
                                         <Select :id="`item-unit-${item.id}`" v-model="item.unit"

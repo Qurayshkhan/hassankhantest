@@ -49,7 +49,40 @@ onBeforeUnmount(() => editor?.disable());
 </template>
 
 <style scoped>
-.item-description-editor :deep(.ql-container) { min-height: 6rem; border-radius: 0 0 0.375rem 0.375rem; font: inherit; }
-.item-description-editor :deep(.ql-editor) { min-height: 6rem; }
-.item-description-editor :deep(.ql-toolbar) { border-radius: 0.375rem 0.375rem 0 0; }
+.item-description-editor {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.item-description-editor :deep(.ql-toolbar.ql-snow) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: color-mix(in oklch, var(--muted) 35%, transparent);
+}
+
+.item-description-editor :deep(.ql-container.ql-snow) {
+    /* min-height: 7rem; */
+    border: 0;
+    border-radius: 0;
+    font: inherit;
+}
+
+.item-description-editor :deep(.ql-editor) {
+    /* min-height: 7rem; */
+    padding: 0.75rem;
+    text-align: left;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.item-description-editor :deep(.ql-editor p) {
+    margin: 0 0 0.35rem;
+}
 </style>

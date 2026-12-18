@@ -94,6 +94,7 @@ useSortableItems(items, itemsContainer);
 </script>
 
 <template>
+
     <Head :title="`Edit Delivery Challan #${deliveryChallan.challan_number ?? deliveryChallan.id}`" />
 
     <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
@@ -108,8 +109,7 @@ useSortableItems(items, itemsContainer);
 
                 <Button type="button" variant="outline" size="sm" as-child>
                     <Link
-                        :href="deliveryChallanRoutes.index ? deliveryChallanRoutes.index.url() : '/delivery-challans'"
-                    >
+                        :href="deliveryChallanRoutes.index ? deliveryChallanRoutes.index.url() : '/delivery-challans'">
                         <ArrowLeft class="mr-1.5 h-4 w-4" />
                         Back
                     </Link>
@@ -117,10 +117,8 @@ useSortableItems(items, itemsContainer);
             </CardHeader>
 
             <CardContent>
-                <Form
-                    v-bind="DeliveryChallanController.update.form({ deliveryChallan: props.deliveryChallan.id })"
-                    v-slot="{ errors, processing }"
-                >
+                <Form v-bind="DeliveryChallanController.update.form({ deliveryChallan: props.deliveryChallan.id })"
+                    v-slot="{ errors, processing }">
                     <!-- Header Fields -->
                     <div class="grid gap-4 sm:grid-cols-3">
                         <div class="flex flex-col gap-1.5">
@@ -132,11 +130,8 @@ useSortableItems(items, itemsContainer);
                                 <SelectContent>
                                     <SelectGroup>
                                         <SelectLabel>Customer Name</SelectLabel>
-                                        <SelectItem
-                                            v-for="company in props.companies"
-                                            :key="company.id"
-                                            :value="company.id"
-                                        >
+                                        <SelectItem v-for="company in props.companies" :key="company.id"
+                                            :value="company.id">
                                             {{ `${company?.name}${company?.branch ? ` (${company.branch})` : ''}` }}
                                         </SelectItem>
                                     </SelectGroup>
@@ -147,25 +142,15 @@ useSortableItems(items, itemsContainer);
 
                         <div class="flex flex-col gap-1.5">
                             <Label for="po_number">PO Number</Label>
-                            <Input
-                                id="po_number"
-                                name="po_number"
-                                v-model="poNumber"
-                                placeholder="Enter PO number"
-                            />
+                            <Input id="po_number" name="po_number" v-model="poNumber" placeholder="Enter PO number" />
                             <InputError class="mt-1" :message="errors.po_number" />
                         </div>
 
                         <div class="flex flex-col gap-1.5">
                             <Label for="delivery_date">Date</Label>
-                            <VueDatePicker
-                                v-model="deliveryDate"
-                                uid="delivery_date"
-                                placeholder="dd/mm/yyyy"
-                                :formats="{ input: 'dd/MM/yyyy' }"
-                                :time-config="{ enableTimePicker: false }"
-                                :auto-apply="true"
-                            />
+                            <VueDatePicker v-model="deliveryDate" uid="delivery_date" placeholder="dd/mm/yyyy"
+                                :formats="{ input: 'dd/MM/yyyy' }" :time-config="{ enableTimePicker: false }"
+                                :auto-apply="true" />
                             <input type="hidden" name="delivery_date" :value="formatDisplayDate(deliveryDate)" />
                             <InputError class="mt-1" :message="errors.delivery_date" />
                         </div>
@@ -189,32 +174,20 @@ useSortableItems(items, itemsContainer);
 
                     <!-- Items List -->
                     <div ref="itemsContainer" class="mt-4 space-y-4">
-                        <div
-                            v-for="(item, index) in items"
-                            :key="item.key"
-                            class="sortable-item overflow-hidden rounded-lg border bg-card shadow-xs"
-                        >
-                            <input
-                                v-if="item.id"
-                                type="hidden"
-                                :name="`items[${index}][id]`"
-                                :value="item.id"
-                            />
+                        <div v-for="(item, index) in items" :key="item.key"
+                            class="sortable-item overflow-hidden rounded-lg border bg-card shadow-xs">
+                            <input v-if="item.id" type="hidden" :name="`items[${index}][id]`" :value="item.id" />
 
                             <!-- Item Card Header -->
-                            <div class="item-drag-handle flex cursor-grab items-center justify-between border-b bg-muted/40 px-4 py-2.5 active:cursor-grabbing">
+                            <div
+                                class="item-drag-handle flex cursor-grab items-center justify-between border-b bg-muted/40 px-4 py-2.5 active:cursor-grabbing">
                                 <span class="text-sm font-medium text-foreground">
                                     Item #{{ index + 1 }}
                                 </span>
-                                <Button
-                                    type="button"
-                                    variant="ghost"
-                                    size="sm"
+                                <Button type="button" variant="ghost" size="sm"
                                     class="h-8 gap-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-                                    :disabled="items.length === 1"
-                                    :aria-label="`Remove item ${index + 1}`"
-                                    @click="removeItem(item.key)"
-                                >
+                                    :disabled="items.length === 1" :aria-label="`Remove item ${index + 1}`"
+                                    @click="removeItem(item.key)">
                                     <Trash2 class="h-4 w-4" />
                                     <span class="hidden sm:inline">Remove</span>
                                 </Button>
@@ -222,15 +195,19 @@ useSortableItems(items, itemsContainer);
 
                             <!-- Item Card Body -->
                             <div class="space-y-4 p-4">
-                                <!-- Row 1: Unit & Quantity -->
-                                <div class="grid gap-4 sm:grid-cols-2">
+                                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                                    <div class="flex min-w-0 flex-col gap-1.5">
+                                        <Label :for="`item-description-${item.id ?? item.key}`">Item Description</Label>
+                                        <div class="min-w-0 w-full">
+                                            <ItemDescriptionEditor :id="`item-description-${item.id ?? item.key}`"
+                                                v-model="item.description" :name="`items[${index}][description]`" />
+                                        </div>
+                                        <InputError class="mt-1" :message="errors[`items.${index}.description`]" />
+                                    </div>
                                     <div class="flex flex-col gap-1.5">
                                         <Label :for="`item-unit-${item.key}`">Unit</Label>
-                                        <Select
-                                            :id="`item-unit-${item.key}`"
-                                            :name="`items[${index}][unit]`"
-                                            v-model="item.unit"
-                                        >
+                                        <Select :id="`item-unit-${item.key}`" :name="`items[${index}][unit]`"
+                                            v-model="item.unit">
                                             <SelectTrigger class="w-full">
                                                 <SelectValue placeholder="Select a unit" />
                                             </SelectTrigger>
@@ -250,31 +227,15 @@ useSortableItems(items, itemsContainer);
 
                                     <div class="flex flex-col gap-1.5">
                                         <Label :for="`item-quantity-${item.key}`">Qty</Label>
-                                        <Input
-                                            :id="`item-quantity-${item.key}`"
-                                            v-model="item.quantity"
-                                            :name="`items[${index}][quantity]`"
-                                            type="number"
-                                            min="0"
-                                            step="any"
-                                            placeholder="0"
-                                        />
+                                        <Input :id="`item-quantity-${item.key}`" v-model="item.quantity"
+                                            :name="`items[${index}][quantity]`" type="number" min="0" step="any"
+                                            placeholder="0" />
                                         <InputError class="mt-1" :message="errors[`items.${index}.quantity`]" />
                                     </div>
                                 </div>
 
-                                <!-- Row 2: Full-width rich text description -->
-                                <div class="flex min-w-0 flex-col gap-1.5">
-                                    <Label :for="`item-description-${item.id ?? item.key}`">Item Description</Label>
-                                    <div class="min-w-0 w-full">
-                                        <ItemDescriptionEditor
-                                            :id="`item-description-${item.id ?? item.key}`"
-                                            v-model="item.description"
-                                            :name="`items[${index}][description]`"
-                                        />
-                                    </div>
-                                    <InputError class="mt-1" :message="errors[`items.${index}.description`]" />
-                                </div>
+
+
                             </div>
                         </div>
                     </div>
@@ -286,12 +247,8 @@ useSortableItems(items, itemsContainer);
                         <div class="grid gap-4 sm:grid-cols-2">
                             <div class="flex flex-col gap-1.5">
                                 <Label for="signature_text">Signature Text</Label>
-                                <Input
-                                    id="signature_text"
-                                    name="signature_text"
-                                    v-model="signatureText"
-                                    placeholder="Enter name or signature text"
-                                />
+                                <Input id="signature_text" name="signature_text" v-model="signatureText"
+                                    placeholder="Enter name or signature text" />
                                 <InputError class="mt-1" :message="errors.signature_text" />
                             </div>
                         </div>

@@ -220,7 +220,15 @@ useSortableItems(items, itemsContainer);
                             </div>
 
                             <div class="space-y-4 p-4">
-                                <div class="flex min-w-0 flex-col gap-1.5">
+
+                                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                                    <div class="flex flex-col gap-1.5">
+                                        <Label :for="`item-pr-${item.key}`">PR</Label>
+                                        <Input :id="`item-pr-${item.key}`" v-model="item.pr"
+                                            :name="`items[${index}][pr]`" placeholder="PR number" />
+                                        <InputError class="mt-1" :message="errors[`items.${index}.pr`]" />
+                                    </div>
+                                     <div class="flex min-w-0 flex-col gap-1.5">
                                     <Label :for="`item-description-${item.id ?? item.key}`">Description</Label>
                                     <div class="min-w-0 w-full">
                                         <ItemDescriptionEditor :id="`item-description-${item.id ?? item.key}`"
@@ -228,13 +236,6 @@ useSortableItems(items, itemsContainer);
                                     </div>
                                     <InputError class="mt-1" :message="errors[`items.${index}.description`]" />
                                 </div>
-                                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                                    <div class="flex flex-col gap-1.5">
-                                        <Label :for="`item-pr-${item.key}`">PR</Label>
-                                        <Input :id="`item-pr-${item.key}`" v-model="item.pr"
-                                            :name="`items[${index}][pr]`" placeholder="PR number" />
-                                        <InputError class="mt-1" :message="errors[`items.${index}.pr`]" />
-                                    </div>
 
                                     <div class="flex flex-col gap-1.5">
                                         <Label :for="`item-unit-${item.key}`">Unit</Label>
