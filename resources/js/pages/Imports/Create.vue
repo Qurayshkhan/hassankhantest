@@ -34,7 +34,7 @@ defineOptions({
                     <div class="grid gap-4 sm:grid-cols-2">
                         <div class="flex flex-col gap-1.5">
                             <Label for="type">Import Type</Label>
-                            <Select name="type">
+                            <Select name="type" default-value="quotations">
                                 <SelectTrigger id="type" class="w-full">
                                     <SelectValue placeholder="Select import type" />
                                 </SelectTrigger>
@@ -42,7 +42,7 @@ defineOptions({
                                     <SelectItem value="quotations">Quotations</SelectItem>
                                     <SelectItem value="delivery-challans">Delivery Challans</SelectItem>
                                     <SelectItem value="invoices">Invoices</SelectItem>
-                                    <SelectItem value="ses">SES Documents</SelectItem>
+                                    <!-- <SelectItem value="ses">SES Documents</SelectItem> -->
                                 </SelectContent>
                             </Select>
                             <InputError class="mt-1" :message="errors.type" />
