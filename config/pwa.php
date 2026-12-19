@@ -29,7 +29,7 @@ return [
 
     'short_name' => env('PWA_SHORT_NAME', "TAE"),
 
-    'description' => env('PWA_DESCRIPTION', "We deal in all types of general items, including safety equipment, electronics, machinery tools, rubber and plastic goods, bearings, cleaning equipment, office stationery, and all types of steel items."),
+    'description' => env('PWA_DESCRIPTION', "Your trust is our asset."),
 
     'id' => '/',
 
@@ -77,8 +77,8 @@ return [
     */
 
     'theme' => [
-        'light' => '#0d6efd',
-        'dark' => '#0b1220',
+        'light' => '#A7721C',
+        'dark' => '#835719',
         'accent_dark' => '#A7721C',
         'background' => '#ffffff',
     ],

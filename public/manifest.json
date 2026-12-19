@@ -1,10 +1,10 @@
 {
   "name": "Tahir Amin Enterprises",
-  "short_name": "Tahir Amin",
+  "short_name": "TAE",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#111827",
+  "theme_color": "#A7721C",
   "icons": [
     {
       "src": "/assets/images/logo/logo.png?v=2",
