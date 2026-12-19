@@ -3,10 +3,10 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <x-pwa::head />
-    <x-pwa::nav />
     {{-- <x-pwa::install class="btn btn-primary">Install app</x-pwa::install> --}}
+
     {{-- Inline script to detect system dark mode preference and apply it immediately --}}
     <script>
         (function() {
@@ -46,6 +46,7 @@
 </head>
 
 <body class="font-sans antialiased">
+    <x-pwa::nav />
     <x-inertia::app />
 </body>
 
