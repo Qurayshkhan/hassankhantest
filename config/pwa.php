@@ -27,7 +27,7 @@ return [
 
     'name' => env('PWA_NAME', env('APP_NAME', 'Tahir Amin Enterprises')),
 
-    'short_name' => env('PWA_SHORT_NAME', "TAE"),
+    'short_name' => env('PWA_SHORT_NAME', "Tahir Amin Enterprises"),
 
     'description' => env('PWA_DESCRIPTION', "Your trust is our asset."),
 
