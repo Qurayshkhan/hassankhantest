@@ -27,8 +27,7 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { VueDatePicker } from '@vuepic/vue-datepicker';
-import { formatDisplayDate } from '@/lib/utils';
-
+import { formatCurrency, formatDisplayDate } from '@/lib/utils';
 const props = defineProps({
     quotation: {
         type: Object,
@@ -207,12 +206,13 @@ useSortableItems(items, itemsContainer);
                             class="sortable-item overflow-hidden rounded-lg border bg-card shadow-xs">
                             <input v-if="item.dbId" type="hidden" :name="`items[${index}][id]`" :value="item.dbId" />
 
-                            <div class="item-drag-handle flex cursor-grab items-center justify-between border-b bg-muted/40 px-4 py-2.5 active:cursor-grabbing">
-                                <span class="text-sm font-medium text-foreground">
+                            <div
+                                class="item-drag-handle flex cursor-grab items-center justify-between border-b px-4 py-2.5 active:cursor-grabbing bg-[#A7721C] text-white">
+                                <span class="text-sm font-medium">
                                     Item #{{ index + 1 }}
                                 </span>
                                 <Button type="button" variant="ghost" size="sm"
-                                    class="h-8 gap-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                                    class="h-8 gap-1.5 text-white hover:bg-destructive/10 hover:text-white"
                                     :aria-label="`Remove item ${index + 1}`" @click="removeItem(item.key)">
                                     <Trash2 class="h-4 w-4" />
                                     <span class="hidden sm:inline">Remove</span>
@@ -228,14 +228,14 @@ useSortableItems(items, itemsContainer);
                                             :name="`items[${index}][pr]`" placeholder="PR number" />
                                         <InputError class="mt-1" :message="errors[`items.${index}.pr`]" />
                                     </div>
-                                     <div class="flex min-w-0 flex-col gap-1.5">
-                                    <Label :for="`item-description-${item.id ?? item.key}`">Description</Label>
-                                    <div class="min-w-0 w-full">
-                                        <ItemDescriptionEditor :id="`item-description-${item.id ?? item.key}`"
-                                            v-model="item.description" :name="`items[${index}][description]`" />
+                                    <div class="flex min-w-0 flex-col gap-1.5">
+                                        <Label :for="`item-description-${item.id ?? item.key}`">Description</Label>
+                                        <div class="min-w-0 w-full">
+                                            <ItemDescriptionEditor :id="`item-description-${item.id ?? item.key}`"
+                                                v-model="item.description" :name="`items[${index}][description]`" />
+                                        </div>
+                                        <InputError class="mt-1" :message="errors[`items.${index}.description`]" />
                                     </div>
-                                    <InputError class="mt-1" :message="errors[`items.${index}.description`]" />
-                                </div>
 
                                     <div class="flex flex-col gap-1.5">
                                         <Label :for="`item-unit-${item.key}`">Unit</Label>
@@ -294,7 +294,7 @@ useSortableItems(items, itemsContainer);
                         class="mt-6 flex flex-col items-end justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center">
                         <div class="rounded-lg border bg-muted/40 px-4 py-2.5 text-right sm:text-left">
                             <span class="text-sm text-muted-foreground">Total Amount: </span>
-                            <span class="text-xl font-bold tabular-nums">{{ grandTotal.toFixed(2) }}</span>
+                            <span class="text-xl font-bold tabular-nums">{{ formatCurrency(grandTotal) }}</span>
                         </div>
 
                         <Button type="submit" variant="default" :disabled="processing">

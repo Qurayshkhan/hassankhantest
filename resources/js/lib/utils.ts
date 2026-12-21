@@ -28,3 +28,16 @@ export function formatDisplayDate(val: any) {
 
     return `${day}/${month}/${year}`;
 }
+
+export function formatCurrency(amount: any, currency = 'PKR', locale = 'en-US') {
+    if (amount === null || amount === undefined || isNaN(amount)) return '';
+
+    return new Intl.NumberFormat(locale, {
+        style: 'currency',
+        currency: currency,
+        // Optional: control decimal places
+        // minimumFractionDigits: 0,
+        // maximumFractionDigits: 2,
+    }).format(amount);
+}
+

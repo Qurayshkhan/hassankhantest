@@ -199,12 +199,12 @@ useSortableItems(items, itemsContainer);
                             class="sortable-item overflow-hidden rounded-lg border bg-card shadow-xs">
 
                             <div
-                                class="item-drag-handle flex cursor-grab items-center justify-between border-b bg-muted/40 px-4 py-2.5 active:cursor-grabbing">
-                                <span class="text-sm font-medium text-foreground">
+                                class="item-drag-handle flex cursor-grab items-center justify-between border-b px-4 py-2.5 active:cursor-grabbing bg-[#A7721C] text-white">
+                                <span class="text-sm font-medium ">
                                     Item #{{ index + 1 }}
                                 </span>
                                 <Button type="button" variant="ghost" size="sm"
-                                    class="h-8 gap-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                                    class="h-8 gap-1.5 hover:bg-destructive/10 hover:text-white"
                                     :disabled="items.length === 1" :aria-label="`Remove item ${index + 1}`"
                                     @click="removeItem(item.id)">
                                     <Trash2 class="h-4 w-4" />

@@ -25,7 +25,7 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { VueDatePicker } from '@vuepic/vue-datepicker';
-import { formatDisplayDate } from '@/lib/utils';
+import { formatCurrency, formatDisplayDate } from '@/lib/utils';
 import ItemDescriptionEditor from '@/components/ItemDescriptionEditor.vue';
 const props = defineProps({
     companies: {
@@ -171,12 +171,12 @@ useSortableItems(items, itemsContainer);
                             class="sortable-item overflow-hidden rounded-lg border bg-card shadow-xs">
 
                             <div
-                                class="item-drag-handle flex cursor-grab items-center justify-between border-b bg-muted/40 px-4 py-2.5 active:cursor-grabbing">
-                                <span class="text-sm font-medium text-foreground">
+                                class="item-drag-handle flex cursor-grab items-center justify-between border-b px-4 py-2.5 active:cursor-grabbing bg-[#A7721C] text-white">
+                                <span class="text-sm font-medium">
                                     Item #{{ index + 1 }}
                                 </span>
                                 <Button type="button" variant="ghost" size="sm"
-                                    class="h-8 gap-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                                    class="h-8 gap-1.5  hover:bg-destructive/10 hover:text-white"
                                     :aria-label="`Remove item ${index + 1}`" @click="removeItem(item.id)">
                                     <Trash2 class="h-4 w-4" />
                                     <span class="hidden sm:inline">Remove</span>
@@ -186,12 +186,12 @@ useSortableItems(items, itemsContainer);
 
                             <div class="space-y-4 p-4">
 
-                                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
 
                                     <div class="flex flex-col gap-1.5">
                                         <Label :for="`item-pr-${item.id}`">PR</Label>
                                         <Input :id="`item-pr-${item.id}`" v-model="item.pr"
-                                            :name="`items[${index}][pr]`" placeholder="PR number" />
+                                            :name="`items[${index}][pr]`" placeholder="PR number"/>
                                         <InputError class="mt-1" :message="errors[`items.${index}.pr`]" />
                                     </div>
                                     <div class="flex flex-col gap-1.5">
@@ -257,7 +257,7 @@ useSortableItems(items, itemsContainer);
                         class="mt-6 flex flex-col items-end justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center">
                         <div class="rounded-lg border bg-muted/40 px-4 py-2.5 text-right sm:text-left">
                             <span class="text-sm text-muted-foreground">Total Amount: </span>
-                            <span class="text-xl font-bold tabular-nums">{{ grandTotal.toFixed(2) }}</span>
+                            <span class="text-xl font-bold tabular-nums">{{ formatCurrency(grandTotal.toFixed(2)) }}</span>
                         </div>
 
                         <Button type="submit" variant="default" :disabled="processing">
