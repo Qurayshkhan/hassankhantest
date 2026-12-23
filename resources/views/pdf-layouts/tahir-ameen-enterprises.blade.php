@@ -150,8 +150,8 @@
         <thead>
             <tr class="header-row">
                 <td class="text-left" style="width: 50%;">
-                    <div style="width: 250px; height: 250px; margin-bottom: 20px;">
-                        <img src="{{ public_path('assets/images/logo/logo.svg') }}" alt="logo"
+                    <div style="height: 250px; margin-bottom: 20px;">
+                        <img src="{{ public_path('assets/images/logo/logo.png') }}" alt="logo"
                             style="width: 100%; height: 100%; display: block;">
                     </div>
                     <p class="pickup-line"><strong>We deal in all types of General items like Safety equipments,
