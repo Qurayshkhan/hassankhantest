@@ -1,8 +1,6 @@
 <script setup>
 import ItemDescriptionEditor from '@/components/ItemDescriptionEditor.vue';
 import { computed, ref } from 'vue';
-import { useSortableItems } from '@/composables/useSortableItems';
-const itemsContainer = ref(null);
 import { Form, Head, Link } from '@inertiajs/vue3';
 import {
     Card,
@@ -119,7 +117,6 @@ defineOptions({
         ],
     },
 });
-useSortableItems(items, itemsContainer);
 </script>
 
 <template>
@@ -201,13 +198,13 @@ useSortableItems(items, itemsContainer);
 
                     <InputError class="mt-2" :message="errors.items" />
 
-                    <div ref="itemsContainer" class="mt-4 space-y-4">
+                    <div class="mt-4 space-y-4">
                         <div v-for="(item, index) in items" :key="item.key"
-                            class="sortable-item overflow-hidden rounded-lg border bg-card shadow-xs">
+                            class="overflow-hidden rounded-lg border bg-card shadow-xs">
                             <input v-if="item.dbId" type="hidden" :name="`items[${index}][id]`" :value="item.dbId" />
 
                             <div
-                                class="item-drag-handle flex cursor-grab items-center justify-between border-b px-4 py-2.5 active:cursor-grabbing bg-[#A7721C] text-white">
+                                class="flex items-center justify-between border-b px-4 py-2.5 bg-[#A7721C] text-white">
                                 <span class="text-sm font-medium">
                                     Item #{{ index + 1 }}
                                 </span>
@@ -221,7 +218,7 @@ useSortableItems(items, itemsContainer);
 
                             <div class="space-y-4 p-4">
 
-                                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
                                     <div class="flex flex-col gap-1.5">
                                         <Label :for="`item-pr-${item.key}`">PR</Label>
                                         <Input :id="`item-pr-${item.key}`" v-model="item.pr"

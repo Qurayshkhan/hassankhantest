@@ -162,7 +162,7 @@
                         </strong> </p>
                 </td>
 
-                <td style="width: 55%;">
+                <td style="width: 30%;">
                     <table class="company-info">
                         <tr>
                             <td class="info-label">STRN</td>

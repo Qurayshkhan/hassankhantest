@@ -85,7 +85,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
 Route::get('pdf', function () {
-    return view('pdf.ses');
+    return view('pdf.test');
 });
 
 require __DIR__ . '/settings.php';

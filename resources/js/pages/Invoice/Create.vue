@@ -1,8 +1,6 @@
 <script setup>
 import ItemDescriptionEditor from '@/components/ItemDescriptionEditor.vue';
 import { computed, ref } from 'vue';
-import { useSortableItems } from '@/composables/useSortableItems';
-const itemsContainer = ref(null);
 import { Form, Head } from '@inertiajs/vue3';
 import {
     Card,
@@ -95,7 +93,6 @@ defineOptions({
         ],
     },
 });
-useSortableItems(items, itemsContainer);
 </script>
 
 <template>
@@ -180,12 +177,12 @@ useSortableItems(items, itemsContainer);
                     </div>
 
                     <!-- Items List -->
-                    <div ref="itemsContainer" class="mt-4 space-y-4">
+                    <div class="mt-4 space-y-4">
                         <div v-for="(item, index) in items" :key="item.id"
-                            class="sortable-item overflow-hidden rounded-lg border bg-card shadow-xs">
+                            class="overflow-hidden rounded-lg border bg-card shadow-xs">
                             <!-- Item Card Header -->
                             <div
-                                class="item-drag-handle flex cursor-grab items-center justify-between border-b px-4 py-2.5 active:cursor-grabbing bg-[#A7721C] text-white">
+                                class="flex items-center justify-between border-b px-4 py-2.5 bg-[#A7721C] text-white">
                                 <span class="text-sm font-medium">
                                     Item #{{ index + 1 }}
                                 </span>
