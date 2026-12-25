@@ -105,6 +105,16 @@
             width: 200px;
             height: auto;
             max-height: 56px;
+            vertical-align: bottom;
+        }
+
+        .stamp-img {
+            display: inline-block;
+            width: 150px;
+            height: 150px;
+            margin-right: 8px;
+            object-fit: contain;
+            vertical-align: bottom;
         }
 
         .signature-line {

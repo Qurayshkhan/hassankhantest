@@ -79,12 +79,16 @@
                     <p style="font-weight: bold; margin-bottom: 2px;">Tahir Amin Enterprises</p>
                     <p>Direct: +92494794955</p>
                 </td>
-
+                <td>
+                    <img src="{{ public_path('assets/images/stamps/tahir-amin-stamp.png') }}"
+                        alt="Tahir Amin Enterprises stamp" class="stamp-img" />
+                </td>
                 <td style="width: 50%;">
                     <div class="signature-box">
                         <p style="text-align: right; margin-bottom: 32px;">Kindly acknowledge receipt.</p>
 
                         <div class="signature-area">
+
                             <img src="{{ public_path('assets/images/signatures/tahir-signature.png') }}" alt="sign"
                                 class="signature-img" />
                         </div>
