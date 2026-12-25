@@ -112,7 +112,7 @@
             display: inline-block;
             width: 80px;
             height: 80px;
-            margin-right: 8px;
+            margin-right: 1px;
             object-fit: contain;
             vertical-align: bottom;
         }
