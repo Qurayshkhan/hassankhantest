@@ -141,7 +141,7 @@ const exportToPdf = async (invoice) => {
                             class="transition-colors hover:bg-muted/40"
                         >
                             <td class="px-4 py-3 font-medium text-muted-foreground">
-                                {{ (invoices?.to ?? 1) - index }}
+                                {{ (invoices?.to ?? 1) + index }}
                             </td>
                             <td class="px-4 py-3 font-medium text-foreground">
                                 {{ invoice?.invoice_number ?? '—' }}
