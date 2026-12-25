@@ -91,20 +91,20 @@
         .signature-box {
             width: 240px;
             margin-left: auto;
-            text-align: right;
+            text-align: center;
         }
 
         .signature-img-container {
-            height: 50px;
+            height: 58px;
             margin-bottom: 2px;
-            text-align: right;
+            text-align: center;
         }
 
         .signature-img {
             display: inline-block;
-            width: 100px;
+            width: 200px;
             height: auto;
-            max-height: 48px;
+            max-height: 56px;
         }
 
         .signature-line {
@@ -132,7 +132,7 @@
             border-bottom: 1px solid #000;
             padding-bottom: 4px;
             margin-top: 6px;
-            text-align: right;
+            text-align: center;
         }
     </style>
     @stack('styles')

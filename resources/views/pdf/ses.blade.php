@@ -127,7 +127,7 @@
                 <p style="font-weight: bold">Tahir Amin</p>
                 <p>Direct: +92349-4794955</p>
             </td>
-            <td style="width: 50%;">
+            <td style="width: 50%; text-align: center;">
                 <div class="signature-box">
                     <div class="signature-img-container">
                         <img src="{{ public_path('assets/images/signatures/tahir-signature.png') }}" alt="Signature"

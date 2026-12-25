@@ -215,7 +215,7 @@ defineOptions({
                         <div class="flex flex-col gap-1.5">
                             <Label for="po_number">PO Number</Label>
                             <Input id="po_number" v-model="poNumber" name="po_number" type="number"
-                                placeholder="Enter PO number" />
+                                placeholder="Enter PO number" class="bg-muted/50 font-semibold tabular-nums"/>
                             <InputError class="mt-1" :message="errors.po_number" />
                         </div>
 
