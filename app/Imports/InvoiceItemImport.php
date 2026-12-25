@@ -17,7 +17,7 @@ class InvoiceItemImport implements ToModel, WithHeadingRow
 
     public function model(array $row): Model|null
     {
-        $description = $row['item_description'] ?? $row['description'] ?? null;
+        $description = $row['item_description'] ?? trim($row['description']) ?? null;
 
         if (blank($description)) {
             return null;

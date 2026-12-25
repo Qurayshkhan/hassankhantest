@@ -108,9 +108,9 @@
                     @endphp
                     <tr>
                         <td style="border: 1px solid #000; padding: 8px;">{{ $loop->iteration }}</td>
-                        <td style="border: 1px solid #000; padding: 8px;">{!! $item->description !!}</td>
-                        <td style="border: 1px solid #000; padding: 8px; ">{{ $item->unit ?? 'Each' }}</td>
-                        <td style="border: 1px solid #000; padding: 8px;">{{ $qty }}</td>
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: 700;">{!! $item->description !!}</td>
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: 700;">{{ $item->unit ?? 'Each' }}</td>
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: 700;">{{ $qty }}</td>
                         <td style="border: 1px solid #000; padding: 8px; font-weight: 700;">{{ number_format($rate, 2) }}
                         </td>
                         <td style="border: 1px solid #000; padding: 8px; font-weight: 700;">{{ number_format($excl, 2) }}

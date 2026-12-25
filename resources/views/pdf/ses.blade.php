@@ -83,13 +83,13 @@
                         <td style="border: 1px solid #000; padding: 8px;">
                             {{ $loop->iteration }}
                         </td>
-                        <td style="border: 1px solid #000; padding: 8px;">
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: 700;">
                             {!! $item->description !!}
                         </td>
-                        <td style="border: 1px solid #000; padding: 8px;">
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: 700;">
                             {{ $item->unit ?? 'Each' }}
                         </td>
-                        <td style="border: 1px solid #000; padding: 8px;">
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: 700;">
                             {{ $item->quantity }}
                         </td>
                         <td style="border: 1px solid #000; padding: 8px; font-weight: 700;">
