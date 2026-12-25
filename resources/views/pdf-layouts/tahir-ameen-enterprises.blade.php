@@ -110,8 +110,8 @@
 
         .stamp-img {
             display: inline-block;
-            width: 150px;
-            height: 150px;
+            width: 80px;
+            height: 80px;
             margin-right: 8px;
             object-fit: contain;
             vertical-align: bottom;
