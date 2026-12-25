@@ -1,4 +1,5 @@
 <script setup>
+import CustomerSelectField from '@/components/CustomerSelectField.vue';
 import ItemDescriptionEditor from '@/components/ItemDescriptionEditor.vue';
 import { computed, ref } from 'vue';
 import { Form, Head } from '@inertiajs/vue3';
@@ -127,24 +128,7 @@ function formatDisplayDate(val) {
                 <Form v-bind="SesController.store.form()" v-slot="{ errors, processing }">
 
                     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                        <div class="flex flex-col gap-1.5">
-                            <Label for="company_id">Customer</Label>
-                            <Select name="company_id">
-                                <SelectTrigger id="company_id" class="w-full">
-                                    <SelectValue placeholder="Select a customer" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectGroup>
-                                        <SelectLabel>Customer Name</SelectLabel>
-                                        <SelectItem v-for="company in props.companies" :key="company.id"
-                                            :value="company.id">
-                                            {{ `${company?.name}${company?.branch ? ` (${company.branch})` : ''}` }}
-                                        </SelectItem>
-                                    </SelectGroup>
-                                </SelectContent>
-                            </Select>
-                            <InputError class="mt-1" :message="errors.company_id" />
-                        </div>
+                        <CustomerSelectField :companies="props.companies" :error="errors.company_id" :default-value="1"/>
 
                         <div class="flex flex-col gap-1.5">
                             <Label for="date">Date</Label>
@@ -315,23 +299,7 @@ function formatDisplayDate(val) {
                     </div>
 
 
-                    <div class="mt-8 rounded-lg border bg-muted/20 p-4 sm:p-5">
-                        <h2 class="text-base font-semibold">Signature</h2>
-                        <p class="mb-4 text-sm text-muted-foreground">Optional signature text or file.</p>
-                        <div class="grid gap-4 sm:grid-cols-2">
-                            <div class="flex flex-col gap-1.5">
-                                <Label for="signature_text">Signature Text</Label>
-                                <Input id="signature_text" name="signature_text"
-                                    placeholder="Enter name or signature text" />
-                                <InputError class="mt-1" :message="errors.signature_text" />
-                            </div>
-                            <div class="flex flex-col gap-1.5">
-                                <Label for="signature_file">Signature File</Label>
-                                <Input id="signature_file" name="signature_file" type="file" accept="image/*,.pdf" />
-                                <InputError class="mt-1" :message="errors.signature_file" />
-                            </div>
-                        </div>
-                    </div>
+
 
                     <div class="mt-6 flex items-center justify-end gap-2 border-t pt-6">
                         <Button type="submit" variant="default" :disabled="processing">

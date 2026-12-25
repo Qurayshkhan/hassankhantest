@@ -120,10 +120,10 @@
                     <td style="border: 1px solid #000; padding: 8px;">
                         {{ $qty }}
                     </td>
-                    <td style="border: 1px solid #000; padding: 8px;">
+                    <td style="border: 1px solid #000; padding: 8px; font-weight: 700;">
                         {{ number_format($rate, 2) }}
                     </td>
-                    <td style="border: 1px solid #000; padding: 8px;">
+                    <td style="border: 1px solid #000; padding: 8px; font-weight: 700;">
                         {{ number_format($lineTotal, 2) }}
                     </td>
                 </tr>

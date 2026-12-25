@@ -109,12 +109,16 @@
                     <tr>
                         <td style="border: 1px solid #000; padding: 8px;">{{ $loop->iteration }}</td>
                         <td style="border: 1px solid #000; padding: 8px;">{!! $item->description !!}</td>
-                        <td style="border: 1px solid #000; padding: 8px;">{{ $item->unit ?? 'Each' }}</td>
+                        <td style="border: 1px solid #000; padding: 8px; ">{{ $item->unit ?? 'Each' }}</td>
                         <td style="border: 1px solid #000; padding: 8px;">{{ $qty }}</td>
-                        <td style="border: 1px solid #000; padding: 8px;">{{ number_format($rate, 2) }}</td>
-                        <td style="border: 1px solid #000; padding: 8px;">{{ number_format($excl, 2) }}</td>
-                        <td style="border: 1px solid #000; padding: 8px;">{{ number_format($gst, 2) }}</td>
-                        <td style="border: 1px solid #000; padding: 8px;">{{ number_format($lineTotal, 2) }}
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: 700;">{{ number_format($rate, 2) }}
+                        </td>
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: 700;">{{ number_format($excl, 2) }}
+                        </td>
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: 700;">{{ number_format($gst, 2) }}
+                        </td>
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: 700;">
+                            {{ number_format($lineTotal, 2) }}
                         </td>
                     </tr>
                 @empty
@@ -155,15 +159,10 @@
                 </td>
                 <td style="width: 50%;">
                     <div class="signature-box">
-                        @if (!empty($invoice->signature_file) && file_exists(public_path('storage/' . $invoice->signature_file)))
-                            <div class="signature-img-container">
-                                <img src="{{ public_path('storage/' . $invoice->signature_file) }}" alt="Signature"
-                                    class="signature-img">
-                            </div>
-                        @endif
-                        <p style="text-align: right; font-weight: bold; padding-top: 2rem">
-                            {{ $invoice->signature_text ?? '' }}
-                        </p>
+                        <div class="signature-img-container">
+                            <img src="{{ public_path('assets/images/signatures/tahir-signature.png') }}" alt="Signature"
+                                class="signature-img">
+                        </div>
                         <div class="signature-line"></div>
                     </div>
                 </td>

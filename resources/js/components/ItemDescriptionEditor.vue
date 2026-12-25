@@ -27,7 +27,15 @@ onMounted(() => {
         },
     });
     if (props.modelValue) editor.clipboard.dangerouslyPasteHTML(props.modelValue);
-    editor.on('text-change', () => emit('update:modelValue', editor.root.innerHTML));
+    editor.on('text-change', () => {
+        if (editor.getLength() === 1) {
+            editor.format('bold', true);
+        }
+
+        emit('update:modelValue', editor.root.innerHTML);
+    });
+
+    editor.format('bold', true);
 });
 
 watch(() => props.modelValue, (value) => {

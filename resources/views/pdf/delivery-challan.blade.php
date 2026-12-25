@@ -85,13 +85,8 @@
                         <p style="text-align: right; margin-bottom: 32px;">Kindly acknowledge receipt.</p>
 
                         <div class="signature-area">
-                            @if (!empty($deliveryChallan->signature_file) && file_exists(public_path($deliveryChallan->signature_file)))
-                                <img src="{{ public_path($deliveryChallan->signature_file) }}" alt="sign"
-                                    class="signature-img" />
-                            @endif
-                            @if (!empty($deliveryChallan->signature_text))
-                                <p class="signature-caption ">{{ $deliveryChallan->signature_text }}</p>
-                            @endif
+                            <img src="{{ public_path('assets/images/signatures/tahir-signature.png') }}" alt="sign"
+                                class="signature-img" />
                         </div>
 
 

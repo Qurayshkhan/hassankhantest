@@ -1,4 +1,5 @@
 <script setup>
+import CustomerSelectField from '@/components/CustomerSelectField.vue';
 import ItemDescriptionEditor from '@/components/ItemDescriptionEditor.vue';
 import { computed, ref } from 'vue';
 import { Form, Head, Link } from '@inertiajs/vue3';
@@ -147,24 +148,7 @@ defineOptions({
                     v-slot="{ errors, processing }">
 
                     <div class="grid gap-4 sm:grid-cols-3">
-                        <div class="flex flex-col gap-1.5">
-                            <Label for="company_id">Customer</Label>
-                            <Select v-model="selectedCompanyId" name="company_id">
-                                <SelectTrigger id="company_id" class="w-full">
-                                    <SelectValue placeholder="Select a customer" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectGroup>
-                                        <SelectLabel>Customer Name</SelectLabel>
-                                        <SelectItem v-for="company in props.companies" :key="company.id"
-                                            :value="company.id">
-                                            {{ `${company?.name}${company?.branch ? ` (${company.branch})` : ''}` }}
-                                        </SelectItem>
-                                    </SelectGroup>
-                                </SelectContent>
-                            </Select>
-                            <InputError class="mt-1" :message="errors.company_id" />
-                        </div>
+                        <CustomerSelectField :companies="props.companies" :error="errors.company_id" v-model="selectedCompanyId" :default-value="1" />
 
                         <div class="flex flex-col gap-1.5">
                             <Label for="date">Date</Label>

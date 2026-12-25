@@ -91,10 +91,10 @@
                     <td style="border: 1px solid #000; padding: 8px;">
                         {{ $item->quantity }}
                     </td>
-                    <td style="border: 1px solid #000; padding: 8px;">
+                    <td style="border: 1px solid #000; padding: 8px; font-weight: 700;">
                         {{ $item->rate }}
                     </td>
-                    <td style="border: 1px solid #000; padding: 8px;">
+                    <td style="border: 1px solid #000; padding: 8px; font-weight: 700;">
                         {{ number_format((float) ($item->amount ?? 0), 2) }}
                     </td>
                 </tr>
@@ -129,15 +129,10 @@
             </td>
             <td style="width: 50%;">
                 <div class="signature-box">
-                    @if (!empty($ses->signature_file) && file_exists(public_path('storage/' . $ses->signature_file)))
-                        <div class="signature-img-container">
-                            <img src="{{ public_path('storage/' . $ses->signature_file) }}" alt="Signature"
-                                class="signature-img">
-                        </div>
-                    @endif
-                    <p style="text-align: right; font-weight: bold; padding-top: 2rem">
-                        {{ $ses->signature_text ?? '' }}
-                    </p>
+                    <div class="signature-img-container">
+                        <img src="{{ public_path('assets/images/signatures/tahir-signature.png') }}" alt="Signature"
+                            class="signature-img">
+                    </div>
                     <div class="signature-line"></div>
                 </div>
             </td>
