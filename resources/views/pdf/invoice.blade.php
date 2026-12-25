@@ -11,7 +11,7 @@
         $totalGst = $items->sum(fn($item) => (float) ($item->plus_gs_t18 ?? 0));
         $paymentDue = $items->sum(fn($item) => (float) ($item->line_total ?? 0));
     @endphp
-    <div style="padding: 1rem">
+    <div style="padding-left: 1rem; padding-right: 1rem;">
         <table class="table">
             <thead>
                 <tr>
@@ -84,7 +84,7 @@
 
         </table>
         <table class="table"
-            style="border: 1px solid #000; margin-top: 15px; text-align: center; border-collapse: collapse;">
+            style="border: 1px solid #000; text-align: center; border-collapse: collapse;">
             <thead>
                 <tr style="background-color: #f2f2f2;">
                     <th style="border: 1px solid #000; padding: 8px;">#Sr. No</th>
