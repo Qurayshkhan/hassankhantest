@@ -10,7 +10,7 @@ import { FileText, Plus, Download, Loader2, SquarePen } from '@lucide/vue';
 import Delete from './Delete.vue';
 import Filters from './Filters.vue';
 import PreviewPdf from '@/components/PreviewPdf.vue';
-
+import {formatCurrency} from '@/lib/utils';
 defineProps({
     quotations: {
         type: Object,
@@ -130,7 +130,7 @@ const exportToPdf = async (quotation) => {
                             <th class="px-4 py-3">Customer Name</th>
                             <th class="px-4 py-3">Date</th>
                             <th class="px-4 py-3">Validity</th>
-                            <th class="px-4 py-3">Created By</th>
+                            <th class="px-4 py-3">Line Total PKR</th>
                             <th class="px-4 py-3 text-right">Actions</th>
                         </tr>
                     </thead>
@@ -160,11 +160,7 @@ const exportToPdf = async (quotation) => {
                                 {{ quotation?.validity }} days
                             </td>
                             <td class="px-4 py-3">
-                                <span
-                                    class="inline-flex items-center rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground"
-                                >
-                                    {{ quotation?.user?.name ?? 'System' }}
-                                </span>
+                              {{ formatCurrency(quotation?.grand_line_total ?? 0) }}
                             </td>
                             <td class="flex items-center justify-end gap-1 px-4 py-3 text-right">
                                 <Link

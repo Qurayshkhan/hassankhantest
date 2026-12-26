@@ -10,7 +10,7 @@ import { FileText, Plus, SquarePen, Download, Loader2 } from '@lucide/vue';
 import Delete from './Delete.vue';
 import Filters from './Filters.vue';
 import PreviewPdf from '@/components/PreviewPdf.vue';
-
+import {formatCurrency} from '@/lib/utils';
 defineProps({
     invoices: {
         type: Object,
@@ -129,7 +129,9 @@ const exportToPdf = async (invoice) => {
                             <th class="px-4 py-3">PO Number</th>
                             <th class="px-4 py-3">Pay Method</th>
                             <th class="px-4 py-3">Invoice Date</th>
-                            <th class="px-4 py-3">Created By</th>
+                            <th class="px-4 py-3">Excl. Tax</th>
+                            <th class="px-4 py-3">Total GST</th>
+                            <th class="px-4 py-3">Payment Due</th>
                             <th class="px-4 py-3 text-right">Actions</th>
                         </tr>
                     </thead>
@@ -162,11 +164,13 @@ const exportToPdf = async (invoice) => {
                                 {{ formatDate(invoice?.date) }}
                             </td>
                             <td class="px-4 py-3">
-                                <span
-                                    class="inline-flex items-center rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground"
-                                >
-                                    {{ invoice?.user?.name ?? 'System' }}
-                                </span>
+                              {{ formatCurrency(invoice?.excl_tax_total ?? '—') }}
+                            </td>
+                            <td class="px-4 py-3">
+                              {{ formatCurrency(invoice?.gst_18_total ?? '—') }}
+                            </td>
+                            <td class="px-4 py-3">
+                              {{ formatCurrency(invoice?.grand_total ?? '—') }}
                             </td>
                             <td class="flex items-center justify-end gap-1 px-4 py-3 text-right">
                                 <Link

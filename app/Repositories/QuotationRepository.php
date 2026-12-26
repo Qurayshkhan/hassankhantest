@@ -21,7 +21,8 @@ class QuotationRepository
         $date = trim((string) $request->query('date', ''));
 
         return $this->quotation
-            ->with(['user:id,name', 'company:id,name,branch'])
+            ->with(['user:id,name', 'company:id,name,branch', 'items:id,rate_per_unit,line_total'])
+            ->withSum('items as grand_line_total', 'line_total')
             ->when($search !== '', function ($query) use ($search) {
                 $like = "%{$search}%";
 
@@ -106,7 +107,8 @@ class QuotationRepository
         return $this->quotation->find($id);
     }
 
-        public function delete(Quotation $quotation){
+    public function delete(Quotation $quotation)
+    {
         DB::transaction(function () use ($quotation) {
             if (method_exists($quotation, 'items')) {
                 $quotation->items()->delete();
