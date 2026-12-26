@@ -63,12 +63,12 @@
                                 <td class="info-value"><strong>{{ $invoice->po_number ?? '—' }}</strong></td>
                             </tr>
                             <tr>
-                                <td class="info-label">Payment Terms:</td>
+                                <td class="info-label">Payment Terms</td>
                                 <td class="info-colon">:</td>
                                 <td class="info-value"><strong>Net 90 Days</strong></td>
                             </tr>
                             <tr>
-                                <td class="info-label">Pay Method:</td>
+                                <td class="info-label">Pay Method</td>
                                 <td class="info-colon">:</td>
                                 <td class="info-value"><strong>{{ $invoice->pay_method ?: '—' }}</strong></td>
                             </tr>
