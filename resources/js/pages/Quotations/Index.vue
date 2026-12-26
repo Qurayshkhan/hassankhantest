@@ -129,7 +129,6 @@ const exportToPdf = async (quotation) => {
                             <th class="px-4 py-3">Quotation #</th>
                             <th class="px-4 py-3">Customer Name</th>
                             <th class="px-4 py-3">Date</th>
-                            <th class="px-4 py-3">Validity</th>
                             <th class="px-4 py-3">Line Total PKR</th>
                             <th class="px-4 py-3 text-right">Actions</th>
                         </tr>
@@ -153,13 +152,11 @@ const exportToPdf = async (quotation) => {
                                     ({{ quotation.company.branch }})
                                 </span>
                             </td>
-                            <td class="px-4 py-3 text-muted-foreground">
+                            <td class="px-4 py-3 font-medium">
                                 {{ formatDate(quotation?.date) }}
                             </td>
-                            <td class="px-4 py-3 text-muted-foreground">
-                                {{ quotation?.validity }} days
-                            </td>
-                            <td class="px-4 py-3">
+
+                            <td class="px-4 py-3 font-medium">
                               {{ formatCurrency(quotation?.grand_line_total ?? 0) }}
                             </td>
                             <td class="flex items-center justify-end gap-1 px-4 py-3 text-right">

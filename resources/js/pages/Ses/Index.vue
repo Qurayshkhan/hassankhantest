@@ -152,7 +152,7 @@ const exportToPdf = async (record) => {
                                     ({{ record.company.branch }})
                                 </span>
                             </td>
-                            <td class="px-4 py-3 text-foreground">
+                            <td class="px-4 py-3 font-medium">
                                 {{ record?.po_number ?? '—' }}
                             </td>
                             <td class="px-4 py-3 text-muted-foreground">

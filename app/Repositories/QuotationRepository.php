@@ -20,7 +20,7 @@ class QuotationRepository
         $search = trim((string) $request->query('search', ''));
         $date = trim((string) $request->query('date', ''));
 
-        return $this->quotation
+        return $this->quotation->select('id', 'quotation_number', 'company_id', 'date')
             ->with(['user:id,name', 'company:id,name,branch', 'items:id,rate_per_unit,line_total'])
             ->withSum('items as grand_line_total', 'line_total')
             ->when($search !== '', function ($query) use ($search) {

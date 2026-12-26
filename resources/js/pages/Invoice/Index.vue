@@ -160,16 +160,16 @@ const exportToPdf = async (invoice) => {
                             <!-- <td class="px-4 py-3 text-muted-foreground">
                                 {{ invoice?.pay_method || '—' }}
                             </td> -->
-                            <td class="px-4 py-3 text-muted-foreground">
+                            <td class="px-4 py-3 font-medium">
                                 {{ formatDate(invoice?.date) }}
                             </td>
-                            <td class="px-4 py-3">
+                            <td class="px-4 py-3 font-medium">
                               {{ formatCurrency(invoice?.excl_tax_total ?? '—') }}
                             </td>
-                            <td class="px-4 py-3">
+                            <td class="px-4 py-3 font-medium">
                               {{ formatCurrency(invoice?.gst_18_total ?? '—') }}
                             </td>
-                            <td class="px-4 py-3">
+                            <td class="px-4 py-3 font-medium">
                               {{ formatCurrency(invoice?.grand_total ?? '—') }}
                             </td>
                             <td class="flex items-center justify-end gap-1 px-4 py-3 text-right">
