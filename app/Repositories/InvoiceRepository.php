@@ -21,7 +21,7 @@ class InvoiceRepository
         $search = trim((string) $request->query('search', ''));
         $date = trim((string) $request->query('date', ''));
 
-        return $this->invoice->select('id', 'invoice_number', 'company_id', 'po_number', 'pay_method', 'date')
+        return $this->invoice->select('id', 'invoice_number', 'company_id', 'po_number', 'date')
             ->with(['company:id,name,branch', 'items:id,amount_excluding_sale_tax,plus_gs_t18,line_total'])->withSum('items as excl_tax_total', 'amount_excluding_sale_tax')
             ->withSum('items as gst_18_total', 'plus_gs_t18')
             ->withSum('items as grand_total', 'line_total')
