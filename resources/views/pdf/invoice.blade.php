@@ -83,8 +83,7 @@
             </thead>
 
         </table>
-        <table class="table"
-            style="border: 1px solid #000; text-align: center; border-collapse: collapse;">
+        <table class="table" style="border: 1px solid #000; text-align: center; border-collapse: collapse;">
             <thead>
                 <tr style="background-color: #f2f2f2;">
                     <th style="border: 1px solid #000; padding: 8px;">#Sr. No</th>
@@ -130,13 +129,30 @@
                 @endforelse
 
                 <tr>
-                    <td colspan="5"></td>
+                    <td colspan="5">
+
+                    </td>
                     <td style="padding: 0.5rem; border: 1px solid #000; font-weight: 700;">Total</td>
                     <td style="padding: 0.5rem; border: 1px solid #000; font-weight: 700;">Total GST</td>
                     <td style="padding: 0.5rem; border: 1px solid #000; font-weight: 700;">Payment Due</td>
                 </tr>
                 <tr>
-                    <td colspan="5"></td>
+                    <td colspan="5" style="padding: 5px;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="width: 70%; padding: 0; text-align: left; vertical-align: middle;">
+                                    <p style="margin: 2px 0;">Thanks for purchasing</p>
+                                    <p style="font-weight: bold; margin: 2px 0;">Tahir Amin</p>
+                                    <p style="margin: 2px 0;">Direct: +92349-4794955</p>
+                                </td>
+                                <td style="width: 30%; padding: 0; text-align: right; vertical-align: middle;">
+                                    <img src="{{ public_path('assets/images/stamps/tahir-amin-stamp.png') }}"
+                                        alt="Tahir Amin Enterprises stamp" class="stamp-img" style="margin: 0;">
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+
                     <td style="padding: 0.5rem; border: 1px solid #000; font-weight: 700;">
                         {{ number_format($totalExcl, 2) }}
                     </td>
@@ -150,7 +166,7 @@
             </tbody>
         </table>
 
-        <table class="footer-section">
+        {{-- <table class="footer-section">
             <tr>
                 <td style="width: 50%;" class="text-left">
                     <p>Thanks for purchasing</p>
@@ -158,8 +174,7 @@
                     <p>Direct: +92349-4794955</p>
                 </td>
                 <td>
-                        <img src="{{ public_path('assets/images/stamps/tahir-amin-stamp.png') }}" alt="Tahir Amin Enterprises stamp"
-                                class="stamp-img">
+
                 </td>
                 <td style="width: 50%;">
                     <div class="signature-box">
@@ -172,6 +187,6 @@
                     </div>
                 </td>
             </tr>
-        </table>
+        </table> --}}
     </div>
 @endsection

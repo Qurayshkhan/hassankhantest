@@ -160,7 +160,7 @@
         <thead>
             <tr class="header-row">
                 <td class="text-left" style="width: 50%;">
-                    <div style="height: 180px; margin-bottom: 20px;">
+                    <div style="height: 250px; width: 300px; margin-bottom: 20px;">
                         <img src="{{ public_path('assets/images/logo/logo.png') }}" alt="logo"
                             style="width: 100%; height: 100%; display: block;">
                     </div>
