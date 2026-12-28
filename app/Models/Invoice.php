@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(['invoice_number', 'date', 'po_number', 'pay_method', 'company_id', 'user_id', 'signature_text', 'signature_file'])]
+#[Fillable(['invoice_number', 'date', 'po_number', 'pay_method', 'company_id', 'user_id'])]
 class Invoice extends Model
 {
     use SoftDeletes;

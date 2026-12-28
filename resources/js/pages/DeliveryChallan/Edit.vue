@@ -42,7 +42,6 @@ const props = defineProps({
 const selectedCompanyId = ref(props.deliveryChallan?.company_id ?? '');
 const poNumber = ref(props.deliveryChallan?.po_number ?? '');
 const deliveryDate = ref(props.deliveryChallan?.delivery_date ?? '');
-const signatureText = ref(props.deliveryChallan?.signature_text ?? '');
 
 const items = ref(
     props.deliveryChallan?.items?.length

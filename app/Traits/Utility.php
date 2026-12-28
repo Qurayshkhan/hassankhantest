@@ -5,6 +5,7 @@ namespace App\Traits;
 use App\Models\Company;
 use App\Models\DeliveryChallan;
 use App\Models\Invoice;
+use App\Models\InvoicePra;
 use App\Models\Quotation;
 use App\Models\Ses;
 use Carbon\Carbon;
@@ -75,6 +76,17 @@ trait Utility
             $number++;
 
         } while ($this->getInvoiceByNumber($number) !== null);
+
+        return $number;
+    }
+
+
+        public function generatePRAInvoiceNumber(): int
+    {
+        $number = 13;
+        do {
+            $number++;
+        } while (InvoicePra::withTrashed()->where('invoice_number', $number)->exists());
 
         return $number;
     }

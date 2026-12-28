@@ -42,8 +42,6 @@ class DeliveryChallanController extends Controller
             'po_number' => 'required',
             'company_id' => 'required|exists:companies,id',
             'delivery_date' => 'required',
-            'signature_text' => 'nullable|string|max:255',
-            'signature_file' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
             'items' => 'nullable|array|min:1',
             'items.*.description' => 'required|string',
             'items.*.unit' => 'nullable|string',
@@ -58,13 +56,7 @@ class DeliveryChallanController extends Controller
                 'company_id' => $validatedData['company_id'],
                 'po_number' => $validatedData['po_number'],
                 'delivery_date' => Carbon::createFromFormat('d/m/Y', $validatedData['delivery_date'])->format('Y-m-d') ?? Carbon::now(),
-                'signature' => $validatedData['signature'] ?? null,
-                'signature_text' => $validatedData['signature_text'] ?? null
             ]);
-            if ($request->hasFile('signature_file')) {
-                $filePath = $request->file('signature_file')->store('/assets/images/signatures', 'public');
-                $deliveryChallan->update(['signature_file' => $filePath]);
-            }
             if (!empty($validatedData['items']) && is_array($validatedData['items'])) {
 
                 foreach ($validatedData['items'] as $position => $item) {
@@ -131,7 +123,6 @@ class DeliveryChallanController extends Controller
             'po_number' => 'required|string|max:255',
             'company_id' => 'required|exists:companies,id',
             'delivery_date' => 'required',
-            'signature_text' => 'nullable|string|max:255',
             'items' => 'nullable|array|min:1',
             'items.*.id' => 'nullable|integer|exists:delivery_challan_items,id',
             'items.*.description' => 'required|string',
@@ -146,7 +137,6 @@ class DeliveryChallanController extends Controller
                 'company_id' => $validatedData['company_id'],
                 'po_number' => $validatedData['po_number'],
                 'delivery_date' => Carbon::createFromFormat('d/m/Y', $validatedData['delivery_date'])->format('Y-m-d') ?? $deliveryChallan->delivery_date ?? Carbon::now(),
-                'signature_text' => $validatedData['signature_text'] ?? null,
             ]);
 
 

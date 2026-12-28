@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-#[Fillable(['user_id', 'company_id', 'document_number', 'date', 'po_number', 'rgp', 'igp', 'document_number', 'signature_file', 'signature_text'])]
+#[Fillable(['user_id', 'company_id', 'document_number', 'date', 'po_number', 'rgp', 'igp'])]
 class Ses extends Model
 {
     use SoftDeletes;

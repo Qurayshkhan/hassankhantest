@@ -10,7 +10,6 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 class InvoiceController extends Controller
@@ -46,8 +45,6 @@ class InvoiceController extends Controller
             'date' => 'required',
             'po_number' => 'nullable|numeric',
             'pay_method' => 'nullable|string|max:255',
-            'signature_text' => 'nullable|string|max:255',
-            'signature_file' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:2048',
             'items' => 'required|array|min:1',
             'items.*.description' => 'required|string',
             'items.*.unit' => 'nullable|string|max:50',
@@ -68,15 +65,9 @@ class InvoiceController extends Controller
                 'date' => Carbon::createFromFormat('d/m/Y', $validatedData['date'])->format('Y-m-d'),
                 'po_number' => $validatedData['po_number'] ?? null,
                 'pay_method' => $validatedData['pay_method'] ?? null,
-                'signature_text' => $validatedData['signature_text'] ?? null,
             ]);
 
             $this->invoiceRepository->syncItems($invoice, $validatedData['items']);
-
-            if ($request->hasFile('signature_file')) {
-                $filePath = $request->file('signature_file')->store('assets/images/signatures', 'public');
-                $this->invoiceRepository->update($invoice, ['signature_file' => $filePath]);
-            }
 
             DB::commit();
             Inertia::flash('toast', ['type' => 'success', 'message' => __('Invoice saved successfully.')]);
@@ -109,8 +100,6 @@ class InvoiceController extends Controller
             'date' => 'required',
             'po_number' => 'nullable|numeric',
             'pay_method' => 'nullable|string|max:255',
-            'signature_text' => 'nullable|string|max:255',
-            'signature_file' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:2048',
             'items' => 'required|array|min:1',
             'items.*.id' => 'nullable|integer',
             'items.*.description' => 'required|string',
@@ -130,15 +119,7 @@ class InvoiceController extends Controller
                 'date' => Carbon::createFromFormat('d/m/Y', $validatedData['date'])->format('Y-m-d'),
                 'po_number' => $validatedData['po_number'] ?? null,
                 'pay_method' => $validatedData['pay_method'] ?? null,
-                'signature_text' => $validatedData['signature_text'] ?? null,
             ];
-
-            if ($request->hasFile('signature_file')) {
-                if (!empty($invoice->signature_file) && Storage::disk('public')->exists($invoice->signature_file)) {
-                    Storage::disk('public')->delete($invoice->signature_file);
-                }
-                $updateData['signature_file'] = $request->file('signature_file')->store('assets/images/signatures', 'public');
-            }
 
             $this->invoiceRepository->update($invoice, $updateData);
             $this->invoiceRepository->syncItems($invoice, $validatedData['items']);

@@ -117,7 +117,6 @@ const date = ref(parseInitialDate(props.ses.date));
 const poNumber = ref(props.ses.po_number ?? '');
 const rgp = ref(props.ses.rgp ?? '');
 const igp = ref(props.ses.igp ?? '');
-const signatureText = ref(props.ses.signature_text ?? '');
 
 const items = ref(
     props.ses.items?.length

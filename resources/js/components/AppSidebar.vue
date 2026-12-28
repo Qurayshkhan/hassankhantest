@@ -14,7 +14,7 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { companies, dashboard, deliveryChallans, invoices, quotations, ses } from '@/routes';
+import { companies, dashboard, deliveryChallans, invoices, invoicesPra, quotations, ses } from '@/routes';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
@@ -39,9 +39,14 @@ const mainNavItems: NavItem[] = [
         icon: ScrollText,
     },
     {
-        title: 'Invoices',
+        title: 'Invoices 18% GST',
         href: invoices(),
         icon: Percent
+    },
+    {
+        title: 'Invoice PRA 16% GST',
+        href: invoicesPra(),
+        icon: Percent,
     },
     {
         title: 'Ses Documents',

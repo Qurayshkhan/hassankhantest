@@ -70,7 +70,6 @@ const selectedCompanyId = ref(props.invoice.company_id ?? null);
 const invoiceDate = ref(formatDateForInput(props.invoice.date));
 const poNumber = ref(props.invoice.po_number ?? '');
 const payMethod = ref(props.invoice.pay_method ?? '');
-const signatureText = ref(props.invoice.signature_text ?? '');
 
 
 const items = ref(

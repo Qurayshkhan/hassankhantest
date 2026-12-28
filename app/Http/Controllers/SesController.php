@@ -10,7 +10,6 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 class SesController extends Controller
@@ -48,8 +47,6 @@ class SesController extends Controller
             'po_number' => 'nullable|numeric',
             'rgp' => 'nullable|string|max:255',
             'igp' => 'nullable|string|max:255',
-            'signature_text' => 'nullable|string|max:255',
-            'signature_file' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:2048',
             'items' => 'nullable|array|min:1',
             'items.*.description' => 'required|string',
             'items.*.unit' => 'nullable|string',
@@ -69,16 +66,10 @@ class SesController extends Controller
                 'po_number' => $validatedData['po_number'] ?? null,
                 'rgp' => $validatedData['rgp'] ?? null,
                 'igp' => $validatedData['igp'] ?? null,
-                'signature_text' => $validatedData['signature_text'] ?? null,
             ]);
 
             if (!empty($validatedData['items'])) {
                 $this->sesRepository->syncItems($ses, $validatedData['items']);
-            }
-
-            if ($request->hasFile('signature_file')) {
-                $filePath = $request->file('signature_file')->store('assets/images/signatures', 'public');
-                $this->sesRepository->update($ses, ['signature_file' => $filePath]);
             }
 
             DB::commit();
@@ -110,8 +101,6 @@ class SesController extends Controller
             'po_number' => 'nullable|numeric',
             'rgp' => 'nullable|string|max:255',
             'igp' => 'nullable|string|max:255',
-            'signature_text' => 'nullable|string|max:255',
-            'signature_file' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:2048',
             'items' => 'nullable|array|min:1',
             'items.*.id' => 'nullable|integer',
             'items.*.description' => 'required|string|max:50000',
@@ -130,15 +119,7 @@ class SesController extends Controller
                 'po_number' => $validatedData['po_number'] ?? null,
                 'rgp' => $validatedData['rgp'] ?? null,
                 'igp' => $validatedData['igp'] ?? null,
-                'signature_text' => $validatedData['signature_text'] ?? null,
             ];
-
-            if ($request->hasFile('signature_file')) {
-                if (!empty($ses->signature_file) && Storage::disk('public')->exists($ses->signature_file)) {
-                    Storage::disk('public')->delete($ses->signature_file);
-                }
-                $updatePayload['signature_file'] = $request->file('signature_file')->store('assets/images/signatures', 'public');
-            }
 
             $this->sesRepository->update($ses, $updatePayload);
 

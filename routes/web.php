@@ -3,6 +3,7 @@
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\DeliveryChallanController;
 use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\InvoicePraController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\SesController;
@@ -54,6 +55,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/{invoice}', [InvoiceController::class, 'destroy'])->name('invoices.destroy');
 
         Route::get('/{id}/download', [InvoiceController::class, 'generateInvoicePdf'])->name('invoices.generatePdf');
+    });
+
+    // PRA invoice routes
+    Route::group(['prefix' => 'invoices-pra'], function () {
+        Route::get('/', [InvoicePraController::class, 'index'])->name('invoices-pra');
+        Route::get('/create', [InvoicePraController::class, 'create'])->name('invoices-pra.create');
+        Route::post('/store', [InvoicePraController::class, 'store'])->name('invoices-pra.store');
+        Route::get('/{invoicePra}/edit', [InvoicePraController::class, 'edit'])->name('invoices-pra.edit');
+        Route::put('/{invoicePra}', [InvoicePraController::class, 'update'])->name('invoices-pra.update');
+        Route::delete('/{invoicePra}', [InvoicePraController::class, 'destroy'])->name('invoices-pra.destroy');
+        Route::get('/{id}/download', [InvoicePraController::class, 'generateInvoicePraPdf'])->name('invoices-pra.generatePdf');
     });
 
     // SES Routes
