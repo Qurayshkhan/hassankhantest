@@ -80,7 +80,7 @@
                     <p>Direct: +92494794955</p>
                 </td>
                 <td>
-                    <img src="{{ public_path('assets/images/stamps/tahir-amin-stamp.png') }}"
+                    <img src="{{ public_path('assets/images/stamps/tahir-amin-stamp-pdf.png') }}"
                         alt="Tahir Amin Enterprises stamp" class="stamp-img" />
                 </td>
                 <td style="width: 50%;">
@@ -89,7 +89,7 @@
 
                         <div class="signature-area">
 
-                            <img src="{{ public_path('assets/images/signatures/tahir-signature.png') }}" alt="sign"
+                            <img src="{{ public_path('assets/images/signatures/tahir-signature-pdf.png') }}" alt="sign"
                                 class="signature-img" />
                         </div>
 

@@ -129,14 +129,14 @@
                     <p>Direct: +92349-4794955</p>
                 </td>
                 <td>
-                    <img src="{{ public_path('assets/images/stamps/tahir-amin-stamp.png') }}"
+                    <img src="{{ public_path('assets/images/stamps/tahir-amin-stamp-pdf.png') }}"
                         alt="Tahir Amin Enterprises stamp" class="stamp-img">
                 </td>
                 <td style="width: 50%; text-align: center;">
                     <div class="signature-box">
                         <div class="signature-img-container">
 
-                            <img src="{{ public_path('assets/images/signatures/tahir-signature.png') }}" alt="Signature"
+                            <img src="{{ public_path('assets/images/signatures/tahir-signature-pdf.png') }}" alt="Signature"
                                 class="signature-img">
                         </div>
                         <div class="signature-line"></div>
