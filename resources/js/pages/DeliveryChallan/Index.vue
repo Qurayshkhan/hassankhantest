@@ -44,6 +44,35 @@ function formatDate(dateString) {
         });
 }
 
+const monthColors = [
+    'bg-amber-600 text-white',
+    'bg-sky-700 text-white',
+    'bg-emerald-700 text-white',
+    'bg-violet-700 text-white',
+    'bg-rose-700 text-white',
+];
+
+function groupByMonth(records, dateField) {
+    const groups = new Map();
+    records.forEach((record, index) => {
+        const date = record?.[dateField];
+        const monthKey = date ? String(date).slice(0, 7) : 'undated';
+        const group = groups.get(monthKey) ?? { key: monthKey, records: [] };
+        group.records.push({ record, index });
+        groups.set(monthKey, group);
+    });
+
+    return [...groups.values()]
+        .sort((a, b) => b.key.localeCompare(a.key))
+        .map((group, colorIndex) => ({
+            ...group,
+            label: group.key === 'undated'
+                ? 'Undated'
+                : new Date(`${group.key}-01T00:00:00`).toLocaleDateString('en-PK', { month: 'long', year: 'numeric' }),
+            colorIndex,
+        }));
+}
+
 function getFilenameFromHeader(disposition, fallback) {
     if (!disposition || !disposition.includes('filename=')) {
         return fallback;
@@ -133,7 +162,17 @@ const exportToPdf = async (challan) => {
                     </thead>
 
                     <tbody class="divide-y">
-                        <tr v-for="(deliveryChallan, index) in deliveryChallans.data" :key="deliveryChallan.id"
+                        <template v-for="group in groupByMonth(deliveryChallans.data, 'delivery_date')" :key="group.key">
+                        <tr>
+                            <th
+                                :colspan="7"
+                                :class="[monthColors[group.colorIndex % monthColors.length]]"
+                                style="padding: 0.75rem 1rem; text-align: center; font-size: 1.125rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;"
+                            >
+                                {{ group.label }}
+                            </th>
+                        </tr>
+                        <tr v-for="{ record: deliveryChallan, index } in group.records" :key="deliveryChallan.id"
                             class="transition-colors hover:bg-muted/40">
                             <td class="px-4 py-3 font-medium text-muted-foreground">
                                 {{ (deliveryChallans?.from ?? 1) + index }}
@@ -177,6 +216,7 @@ const exportToPdf = async (challan) => {
                                <Delete :id="deliveryChallan?.id"/>
                             </td>
                         </tr>
+                        </template>
 
                         <tr v-if="!deliveryChallans.data?.length">
                             <td colspan="6" class="px-4 py-12 text-center">

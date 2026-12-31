@@ -47,6 +47,35 @@ function formatDate(dateString) {
         });
 }
 
+const monthColors = [
+    'bg-amber-600 text-white',
+    'bg-sky-700 text-white',
+    'bg-emerald-700 text-white',
+    'bg-violet-700 text-white',
+    'bg-rose-700 text-white',
+];
+
+function groupByMonth(records, dateField) {
+    const groups = new Map();
+    records.forEach((record, index) => {
+        const date = record?.[dateField];
+        const monthKey = date ? String(date).slice(0, 7) : 'undated';
+        const group = groups.get(monthKey) ?? { key: monthKey, records: [] };
+        group.records.push({ record, index });
+        groups.set(monthKey, group);
+    });
+
+    return [...groups.values()]
+        .sort((a, b) => b.key.localeCompare(a.key))
+        .map((group, colorIndex) => ({
+            ...group,
+            label: group.key === 'undated'
+                ? 'Undated'
+                : new Date(`${group.key}-01T00:00:00`).toLocaleDateString('en-PK', { month: 'long', year: 'numeric' }),
+            colorIndex,
+        }));
+}
+
 function getFilenameFromHeader(disposition, fallback) {
     if (!disposition || !disposition.includes('filename=')) {
         return fallback;
@@ -135,8 +164,14 @@ const exportToPdf = async (record) => {
                     </thead>
 
                     <tbody class="divide-y">
+                        <template v-for="group in groupByMonth(sesRecords.data, 'date')" :key="group.key">
+                        <tr>
+                            <th :colspan="8" :class="['px-4 py-3 text-center text-base font-bold uppercase tracking-wider', monthColors[group.colorIndex % monthColors.length]]">
+                                {{ group.label }}
+                            </th>
+                        </tr>
                         <tr
-                            v-for="(record, index) in sesRecords.data"
+                            v-for="{ record, index } in group.records"
                             :key="record.id"
                             class="transition-colors hover:bg-muted/40"
                         >
@@ -198,6 +233,7 @@ const exportToPdf = async (record) => {
                                 <Delete :id="record?.id" />
                             </td>
                         </tr>
+                        </template>
 
                         <tr v-if="!sesRecords.data?.length">
                             <td colspan="8" class="px-4 py-12 text-center">
