@@ -23,7 +23,7 @@
                         </p>
                     </td>
 
-                    <td style="width: 55%; padding-top: 5px;">
+                    <td style="width: 55%; padding-top: 5px;  padding-right: 50px;">
                         <table class="company-info">
                             <tr>
                                 <td class="info-label">Challan No</td>

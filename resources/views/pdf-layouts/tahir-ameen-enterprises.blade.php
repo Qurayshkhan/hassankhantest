@@ -68,6 +68,7 @@
 
         .info-value {
             text-align: left;
+            font-width: 700;
         }
 
         .pickup-line {
